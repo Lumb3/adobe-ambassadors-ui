@@ -1,0 +1,86 @@
+.email-copy {
+  --email-copy-hover: var(--red, #b5281e);
+  --email-copy-success: #39713e;
+  --email-copy-feedback-background: #252720;
+  --email-copy-feedback-color: #fff;
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.email-copy__button {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: color 160ms ease;
+}
+
+.email-copy__address {
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.email-copy__button:is(:hover, :focus-visible) {
+  color: var(--email-copy-hover);
+}
+
+.email-copy[data-status="copied"] .email-copy__button {
+  color: var(--email-copy-success);
+}
+
+.email-copy__feedback {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 0;
+  bottom: calc(100% + 4px);
+  width: max-content;
+  max-width: 100%;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--email-copy-feedback-background);
+  color: var(--email-copy-feedback-color);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.email-copy[data-status="copied"] .email-copy__feedback {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.email-copy__error {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email-copy__button,
+  .email-copy__feedback {
+    transition: none;
+  }
+
+  .email-copy__feedback {
+    transform: none;
+  }
+}
