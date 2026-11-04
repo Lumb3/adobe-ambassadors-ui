@@ -8,6 +8,7 @@ export type PreviewEvent = {
   isOnline: boolean
   description: string
   image: string
+  theme: 'peach' | 'lilac' | 'green'
 }
 
 // Existing sample content from utah-creatives; these are not scheduled events.
@@ -21,7 +22,8 @@ export const previewEvents: PreviewEvent[] = [
     location: 'Marriott Library · Sample location',
     isOnline: false,
     description: 'Practice making a campus event poster in Adobe Express. Beginners are welcome.',
-    image: '/images/event-express.svg',
+    image: '/images/workshop-design.svg',
+    theme: 'peach',
   },
   {
     id: 'creative-coffee',
@@ -32,7 +34,8 @@ export const previewEvents: PreviewEvent[] = [
     location: 'Student Union · Sample location',
     isOnline: false,
     description: 'Meet other students, share a current project, and discuss working together.',
-    image: '/images/event-meetup.svg',
+    image: '/images/student-meetup.svg',
+    theme: 'lilac',
   },
   {
     id: 'design-something-different',
@@ -43,7 +46,8 @@ export const previewEvents: PreviewEvent[] = [
     location: 'Online · Sample event',
     isOnline: true,
     description: 'Use an Adobe tool to design a poster from a shared brief, then discuss your work.',
-    image: '/images/event-challenge.svg',
+    image: '/images/poster-design-challenge.svg',
+    theme: 'green',
   },
 ]
 

@@ -1,8 +1,8 @@
-import { ArrowUpRight, BookOpen, Library, Sparkles } from 'lucide-react'
+import { ArrowUpRight, BookOpen, LayoutTemplate, School } from 'lucide-react'
 import SectionHeading from '../../components/ui/SectionHeading'
 import { resourcePreviews } from './home.data'
 
-const icons = { express: Sparkles, learn: BookOpen, commons: Library }
+const icons = { express: LayoutTemplate, learn: BookOpen, commons: School }
 
 export default function ResourcesSection() {
   return (
@@ -20,7 +20,7 @@ export default function ResourcesSection() {
           return (
             <a className={`resource-card resource-${resource.theme}`} href={resource.href} key={resource.id}>
               <div className="resource-icons" aria-hidden="true">
-                <Icon size={30} strokeWidth={1.5} /><ArrowUpRight size={22} />
+                <Icon size={30} strokeWidth={1.75} /><ArrowUpRight size={22} />
               </div>
               <span className="eyebrow">{resource.tag}</span>
               <h3>{resource.title}</h3>

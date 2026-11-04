@@ -10,7 +10,7 @@ function formatDate(value: string, options: Intl.DateTimeFormatOptions) {
 
 function EventCard({ event }: { event: PreviewEvent }) {
   return (
-    <article className="event-card">
+    <article className="event-card" data-theme={event.theme}>
       <div className="event-art">
         <img src={event.image} alt="" loading="lazy" />
         <span className="event-category">{event.category}</span>

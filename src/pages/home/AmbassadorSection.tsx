@@ -1,14 +1,17 @@
-import { ArrowUpRight, Star } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 export default function AmbassadorSection() {
   return (
     <section className="ambassador-section" aria-labelledby="ambassador-title">
       <div className="container ambassador-inner">
-        <div className="ambassador-art" aria-hidden="true">
-          <span className="eyebrow">Student ambassador roles</span>
-          <span className="ambassador-type">PLAN.<br />TEACH.<br /><i>lead.</i></span>
-          <Star className="ambassador-star" size={85} strokeWidth={1.2} />
-          <span className="ambassador-caption">Help run creative activities on campus. ↗</span>
+        <div className="ambassador-art">
+          <img
+            src="/images/ambassador-workshop.svg"
+            alt="Illustration of a student ambassador leading a design workshop with a session plan and students working together"
+            width={800}
+            height={620}
+            loading="lazy"
+          />
         </div>
         <div className="ambassador-copy">
           <span className="eyebrow muted">Help run the program</span>
