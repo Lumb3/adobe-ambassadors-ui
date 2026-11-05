@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Clock3, MapPin, Video } from 'lucide-react'
 import SectionHeading from '../../components/ui/SectionHeading'
-import { formatEventDate, formatEventTime, getHomeEvents } from './home.data'
-import type { HomeEvent } from './home.data'
+import { formatEventDate, formatEventTime, getEventLocationUrl, getHomeEvents } from '../../lib/events.data'
+import type { HomeEvent } from '../../lib/events.data'
 
 type EventsState =
   | { status: 'loading' }
@@ -25,6 +25,9 @@ function getEventIllustration(title: string) {
 
 function EventCard({ event }: { event: HomeEvent }) {
   const href = `/events/${encodeURIComponent(event.id)}`
+  const locationHref = getEventLocationUrl(event.location_url)
+  const LocationIcon = event.is_online ? Video : MapPin
+  const locationContent = <><LocationIcon size={14} aria-hidden="true" /><span>{event.location}</span></>
 
   return (
     <article className="event-card" data-theme={getEventTheme(event.id)}>
@@ -44,10 +47,19 @@ function EventCard({ event }: { event: HomeEvent }) {
         <h3><a href={href}>{event.title}</a></h3>
         <p className="muted">{event.description}</p>
         <div className="event-footer">
-          <span className="muted">
-            {event.is_online ? <Video size={14} aria-hidden="true" /> : <MapPin size={14} aria-hidden="true" />}
-            {event.location}
-          </span>
+          {locationHref ? (
+            <a
+              className="event-location muted"
+              href={locationHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${event.location} (opens in a new tab)`}
+            >
+              {locationContent}
+            </a>
+          ) : (
+            <span className="event-location muted">{locationContent}</span>
+          )}
           <a className="event-arrow" href={href} aria-label={`View details for ${event.title}`}>
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>

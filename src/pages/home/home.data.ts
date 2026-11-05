@@ -13,7 +13,7 @@ export type HomeEvent = {
 }
 
 export async function getHomeEvents(signal: AbortSignal): Promise<HomeEvent[]> {
-  console.log("Get events called");
+  console.log("Get home events called");
   const { data, error } = await getSupabase()
     .from('events')
     .select('id, title, starts_at, ends_at, location, is_online, description, created_at')
@@ -23,6 +23,7 @@ export async function getHomeEvents(signal: AbortSignal): Promise<HomeEvent[]> {
     .limit(3)
     .abortSignal(signal)
     .overrideTypes<HomeEvent[], { merge: false }>()
+  console.log("Fetched data: ", data);
   if (error) throw error
   return data ?? []
 }
