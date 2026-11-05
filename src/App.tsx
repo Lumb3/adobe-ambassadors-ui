@@ -5,11 +5,8 @@ import SiteFooter from "./components/layout/SiteFooter";
 function App() {
   return (
     <>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
       <SiteHeader />
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content">
         <HomePage />
       </main>
       <SiteFooter />
