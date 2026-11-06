@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
   <title>From a shared brief to a poster</title>
   <desc>A project brief with a checklist beside a poster in progress and a pencil.</desc>
-  <rect width="800" height="450" fill="#e3ebd9"/>
   <g stroke="#54664b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M124 390h552" fill="none" stroke="#a5b698"/>
     <rect x="151" y="140" width="199" height="235" rx="9" fill="#fffdf6"/>
