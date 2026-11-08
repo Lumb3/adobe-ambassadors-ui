@@ -17,13 +17,7 @@ export function getSupabase() {
       autoRefreshToken: false,
       detectSessionInUrl: false,
     },
-    // Bypasses a Node.js crash during Vitest execution. 
-    // Node lacks a built-in WebSocket object which Supabase looks for during initialization.
-    // In the browser, this fallback is ignored and native WebSockets work normally.
-    realtime: {
-      transport: typeof WebSocket !== 'undefined' ? WebSocket : ({} as any)
-    }
-  })
-
+  });
+ 
   return client
 }
