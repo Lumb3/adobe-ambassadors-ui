@@ -1,22 +1,16 @@
 import { getSupabase } from '../../src/lib/supabase'
 import { expect, test } from 'vitest'
 
-test('verify event is readable before update test', async () => {
+test('a signed-out client can select all columns of an event', async () => {
   const { data, error } = await getSupabase()
     .from('events')
-    .select('id, location_url')
-    .eq('id', 'express-your-ideas')
-
-  console.log({ data, error })
-
+    .select('*')
+    .limit(1)
+    .single()
+    
   expect(error).toBeNull()
-  expect(data).toHaveLength(1)
+  expect(data).toMatchObject({
+    id: expect.any(String),
+    title: expect.any(String),
+  })
 })
-
-test('SELECT_TestRetreiveAll_ShouldReturnAll', async () => {
-  const {data, error} = await getSupabase().
-    from('events')
-    .select('*');
-  console.log("Full retreived data: ", data);
-  expect(error).toBe(null);
-});
