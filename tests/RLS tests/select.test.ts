@@ -26,6 +26,5 @@ test('an anon client can select all columns from board_members table' , async ()
     .select('*')
     .limit(1)
     .single()
-  console.log(data);
   expect(error).toBeNull();
 });
