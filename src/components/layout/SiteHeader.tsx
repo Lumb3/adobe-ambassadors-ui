@@ -10,10 +10,9 @@ const navigation = [
   { href: '/about', label: 'About Us' },
 ]
 
-export default function SiteHeader() {
+export default function SiteHeader({ currentPath }: { currentPath: string }) {
   const [isOpen, setIsOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
-  const currentPath = window.location.pathname.replace(/\/$/, '') || '/'
 
   return (
     <header

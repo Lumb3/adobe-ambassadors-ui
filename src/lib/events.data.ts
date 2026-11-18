@@ -44,15 +44,19 @@ export function formatEventDate(value: string, options: Intl.DateTimeFormatOptio
     .format(new Date(value))
 }
 
-export function formatEventTime(event: Pick<HomeEvent, 'starts_at' | 'ends_at'>) {
+export function formatEventSchedule(event: Pick<HomeEvent, 'starts_at' | 'ends_at'>) {
   const dayOptions: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'numeric', day: 'numeric' }
   const sameDay = formatEventDate(event.starts_at, dayOptions) === formatEventDate(event.ends_at, dayOptions)
 
-  return new Intl.DateTimeFormat('en-US', {
+  const range = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Denver',
     hour: 'numeric',
     minute: '2-digit',
     timeZoneName: 'short',
     ...(!sameDay ? { month: 'short', day: 'numeric' } as const : {}),
   }).formatRange(new Date(event.starts_at), new Date(event.ends_at))
+
+  return sameDay
+    ? `${formatEventDate(event.starts_at, { month: 'short', day: 'numeric' })} · ${range}`
+    : range
 }
