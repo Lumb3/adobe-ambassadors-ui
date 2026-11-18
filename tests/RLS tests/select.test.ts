@@ -1,7 +1,8 @@
 import { getSupabase } from '../../src/lib/supabase'
 import { expect, test } from 'vitest'
 
-test('a signed-out client can select all columns of an event', async () => {
+/**Test for events table */
+test('an anon client can select all columns from events table', async () => {
   const { data, error } = await getSupabase()
     .from('events')
     .select('*')
@@ -14,3 +15,7 @@ test('a signed-out client can select all columns of an event', async () => {
     title: expect.any(String),
   })
 })
+/**Test for board_members table */
+test('an anon client can select all columns from board_members table' , async () => {
+
+});
