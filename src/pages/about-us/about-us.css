@@ -1,0 +1,35 @@
+.about-page {
+  padding-block: 48px;
+}
+
+.board-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+}
+
+.board-member {
+  margin: 0;
+  max-width: 320px;
+}
+
+.board-member-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.board-member-photo-error {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--cream);
+  color: var(--muted);
+}
+
+.board-member figcaption {
+  margin-top: 12px;
+  font-weight: 700;
+}

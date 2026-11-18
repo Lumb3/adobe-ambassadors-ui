@@ -10,14 +10,12 @@ export type HomeEvent = {
   location_url: string | null
   is_online: boolean
   description: string
-  created_at: string
 }
 
 export async function getHomeEvents(signal: AbortSignal): Promise<HomeEvent[]> {
-  console.log("Get home events called");
   const { data, error } = await getSupabase()
     .from('events')
-    .select('id, title, starts_at, ends_at, location, location_url, is_online, description, created_at')
+    .select('id, title, starts_at, ends_at, location, location_url, is_online, description')
     .gt('ends_at', new Date().toISOString()) // Return events that (end date > today)
     .order('starts_at', { ascending: true })
     .order('id', { ascending: true })

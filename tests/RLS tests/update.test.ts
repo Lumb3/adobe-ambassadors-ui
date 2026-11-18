@@ -12,4 +12,4 @@ test('a signed-out client gets a permission error on update', async () => {
     message: 'permission denied for table events',
   })
   expect(data).toBeNull()
-})
+});

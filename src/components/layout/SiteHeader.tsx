@@ -13,6 +13,7 @@ const navigation = [
 export default function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const currentPath = window.location.pathname.replace(/\/$/, '') || '/'
 
   return (
     <header
@@ -48,7 +49,7 @@ export default function SiteHeader() {
               <a
                 key={href}
                 href={href}
-                aria-current={href === '/' ? 'page' : undefined}
+                aria-current={href === currentPath ? 'page' : undefined}
                 onClick={() => setIsOpen(false)}
               >
                 {label}
