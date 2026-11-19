@@ -35,13 +35,13 @@ export default function HeroSection() {
       <figure className="hero-workshop">
         <img
           src="/images/event_image.png"
-          alt="Adobe Ambassadors and students working on laptops during the Fall4Photos Workshop"
-          width={1682}
-          height={1124}
+          alt="Adobe Student Ambassadors’ campus table with design projects and giveaways"
+          width={2048}
+          height={1536}
           fetchPriority="high"
         />
         <figcaption>
-          <strong>Brining Adobe to Campus</strong>
+          <strong>Bringing Adobe to Campus</strong>
           <span>Sharing creative opportunities with students at the U.</span>
         </figcaption>
       </figure>

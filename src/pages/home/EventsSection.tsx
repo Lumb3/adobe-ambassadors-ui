@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Clock3, MapPin, Video } from 'lucide-react'
 import SectionHeading from '../../components/ui/SectionHeading'
-import { formatEventDate, formatEventTime, getEventLocationUrl, getHomeEvents } from '../../lib/events.data'
+import { formatEventDate, formatEventSchedule, getEventLocationUrl, getHomeEvents } from '../../lib/events.data'
 import type { HomeEvent } from '../../lib/events.data'
 
 type EventsState =
@@ -42,7 +42,7 @@ function EventCard({ event }: { event: HomeEvent }) {
       <div className="event-content">
         <div className="event-meta muted">
           <Clock3 size={14} aria-hidden="true" />
-          {formatEventDate(event.starts_at, { month: 'short', day: 'numeric' })} · {formatEventTime(event)}
+          <span>{formatEventSchedule(event)}</span>
         </div>
         <h3><a href={href}>{event.title}</a></h3>
         <p className="muted">{event.description}</p>

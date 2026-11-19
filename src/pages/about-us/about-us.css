@@ -1,0 +1,78 @@
+.about-page {
+  padding-block: clamp(40px, 6vw, 76px);
+}
+
+.about-page h1 {
+  margin-bottom: clamp(28px, 5vw, 52px);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+}
+
+.about-page h2 {
+  margin-bottom: 20px;
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+}
+
+.board-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+}
+
+.board-member {
+  margin: 0;
+  max-width: 320px;
+}
+
+.board-member-portrait {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--cream);
+}
+
+.board-member-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.board-member-photo[data-ready="true"] { opacity: 1; }
+
+.board-member-photo-error {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.board-member figcaption,
+.board-loading {
+  margin: 12px 0 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.board-member figcaption { font-weight: 700; }
+
+.board-status {
+  margin: 0;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--cream);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board-member-photo[data-ready="true"] {
+    animation: board-photo-reveal 620ms ease-in-out 200ms both;
+  }
+}
+
+@keyframes board-photo-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
