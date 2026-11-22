@@ -104,9 +104,24 @@ export default function EventsSection() {
         href="/events"
         action="See all events"
       />
+      <p className="events-loading-message" role="status">
+        {state.status === 'loading' ? 'Loading upcoming events…' : ''}
+      </p>
       <div aria-busy={state.status === 'loading'}>
         {state.status === 'loading' && (
-          <p className="events-status muted" role="status">Loading upcoming events…</p>
+          <div className="events-grid events-grid-loading" aria-hidden="true">
+            {Array.from({ length: 3 }, (_, index) => (
+              <div className="event-card event-card-placeholder" key={index}>
+                <div className="event-art" />
+                <div className="event-content">
+                  <span className="event-placeholder-line" />
+                  <span className="event-placeholder-line" />
+                  <span className="event-placeholder-line" />
+                  <span className="event-placeholder-line" />
+                </div>
+              </div>
+            ))}
+          </div>
         )}
         {state.status === 'error' && (
           <div className="events-status" role="status">
