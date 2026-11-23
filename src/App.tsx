@@ -5,6 +5,9 @@ import HomePage from "./pages/home/HomePage";
 import AboutUsPage from "./pages/about-us/AboutUsPage";
 import SiteHeader from "./components/layout/SiteHeader";
 import SiteFooter from "./components/layout/SiteFooter";
+import StudentWorks from "./pages/student-works/StudentWorks";
+
+const navigablePaths = ["/", "/home", "/about", "/resources"];
 
 type PageNavigationEvent = Event & {
   canIntercept: boolean;
@@ -26,7 +29,7 @@ function normalizePath(pathname: string) {
 function App() {
   const [page, setPage] = useState(() => {
     const path = normalizePath(window.location.pathname);
-    return { path, fadeIn: path === "/about" };
+    return { path, fadeIn: path === "/about" || path === "/resources" };
   });
   const mainRef = useRef<HTMLElement>(null);
 
@@ -44,7 +47,7 @@ function App() {
         !request.canIntercept || request.hashChange || request.formData ||
         typeof request.downloadRequest === "string" || request.navigationType === "reload" ||
         (request.navigationType === "traverse" && !request.destination.sameDocument) ||
-        path === page.path || (path !== "/" && path !== "/about")
+        path === page.path || !navigablePaths.includes(path)
       ) return;
 
       request.intercept({
@@ -70,7 +73,9 @@ function App() {
       <SiteHeader key={page.path} currentPath={page.path} />
       <main id="main-content" ref={mainRef} tabIndex={-1}>
         <div key={page.path} className={page.fadeIn ? "page-enter" : undefined}>
-          {page.path === "/about" ? <AboutUsPage /> : <HomePage />}
+          {page.path === "/about" && <AboutUsPage />}
+          {(page.path === "/" || page.path === "/home") && <HomePage />}
+          {page.path === "/resources" && <StudentWorks />}
         </div>
       </main>
       <SiteFooter />

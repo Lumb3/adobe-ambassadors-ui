@@ -15,4 +15,5 @@ test('Creating a new bucket expect error', async () => {
     expect(data).toBe(null);
     expect(error?.message).toBe("new row violates row-level security policy");
     expect(error?.statusCode).toBe("403");
+    expect(error).toBeInstanceOf(StorageApiError);
 });
