@@ -10,7 +10,7 @@ type BoardMembersState =
 
 function BoardMemberCard({ member }: { member: BoardMember }) {
   const [photo, setPhoto] = useState<'loading' | 'ready' | 'error'>('loading')
-
+  
   return (
     <figure className="board-member">
       <div className="board-member-portrait">
