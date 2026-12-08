@@ -1,0 +1,40 @@
+import { useEffect, useRef } from 'react'
+
+export function Arrow({ external = false, className = '' }) {
+  return <span className={`arrow ${className}`} aria-hidden="true">{external ? '↗' : '→'}</span>
+}
+
+export function ActionLink({ href, children, external = false, onClick }) {
+  return (
+    <a className="button btn" href={href} onClick={onClick}>
+      {children}<Arrow external={external} />
+    </a>
+  )
+}
+
+export function Brand({ footer = false, onClick }) {
+  return (
+    <a className={`brand${footer ? ' brand--footer' : ''}`} href="#home" aria-label="Adobe Student Ambassadors home" onClick={onClick}>
+      <img className="brand-mark" src="/images/ambassadors-icon.png" alt="" width="128" height="128" />
+      <span className="brand-text">Adobe Student<br />Ambassadors<span className="brand-school">University of Utah</span></span>
+    </a>
+  )
+}
+
+export function Dialog({ title, children, onClose }) {
+  const dialog = useRef(null)
+
+  useEffect(() => {
+    if (!dialog.current.open) dialog.current.showModal()
+  }, [])
+
+  return (
+    <dialog ref={dialog} className="dialog" aria-labelledby="dialog-title" onClose={onClose}>
+      <div className="dialog-heading">
+        <h2 id="dialog-title">{title}</h2>
+        <button className="close-button" aria-label="Close dialog" onClick={() => dialog.current.close()} type="button">×</button>
+      </div>
+      {children}
+    </dialog>
+  )
+}
