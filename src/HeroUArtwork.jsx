@@ -1,8 +1,7 @@
-const letter = 'M42 24H86V101C86 127 98 140 120 140C142 140 154 127 154 101V24H198V104C198 155 168 176 120 176C72 176 42 155 42 104Z'
+export const letter = 'M42 24H86V101C86 127 98 140 120 140C142 140 154 127 154 101V24H198V104C198 155 168 176 120 176C72 176 42 155 42 104Z'
 const archPhoto = '/assets/images/hero-delicate-arch.webp'
 const nightPhoto = '/assets/images/hero-buck-canyon.webp'
 const aspenPhoto = '/assets/images/hero-box-creek.webp'
-const anchorPoints = [[42, 24], [86, 24], [154, 24], [198, 24], [42, 104], [198, 104], [120, 176], [120, 140]]
 
 export default function HeroUArtwork({ active, label }) {
   return (
@@ -12,6 +11,10 @@ export default function HeroUArtwork({ active, label }) {
         <clipPath id="hero-u-clip"><use href="#hero-u-letter" /></clipPath>
         <clipPath id="hero-u-collage"><path d="M31 100 53 104 84 95 112 120 146 119 172 145 210 151V200H31Z" /></clipPath>
         <clipPath id="hero-u-photo-half"><path d="M120 16H206V185H120Z" /></clipPath>
+        <pattern id="hero-u-stripe" width="12" height="12" patternTransform="rotate(40)" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="var(--coral)" />
+          <rect width="3" height="12" fill="var(--blue)" />
+        </pattern>
         <linearGradient id="hero-u-wash" x2=".88" y2="1">
           <stop stopColor="#fff1c1" />
           <stop offset=".44" stopColor="#a9def0" />
@@ -20,14 +23,14 @@ export default function HeroUArtwork({ active, label }) {
       </defs>
 
       <g data-technique="illustrator" className={active === 'illustrator' ? 'is-current' : undefined}>
-        <use href="#hero-u-letter" fill="#bd3527" transform="translate(6 6)" />
-        <use href="#hero-u-letter" fill="#ff795f" stroke="#fff3de" strokeWidth="1.6" />
-        <path d="M42 75V126M198 75V126M80 176H160M101 140H139" fill="none" stroke="#fff3de" strokeWidth="1" />
-        <path d="M42 24H86M154 24H198" stroke="#fff3de" strokeWidth="1.6" />
-        {anchorPoints.map(([x, y]) => (
-          <rect key={`${x}-${y}`} x={x - 2.5} y={y - 2.5} width="5" height="5" fill="#553125" stroke="#fff3de" strokeWidth="1.1" />
-        ))}
-        <path d="M42 75h.01m0 51h.01M198 75h.01m0 51h.01M80 176h.01m80 0h.01M101 140h.01m38 0h.01" stroke="#fff3de" strokeWidth="4" strokeLinecap="round" />
+        <use href="#hero-u-letter" fill="#eebc48" transform="translate(8 8)" />
+        <g clipPath="url(#hero-u-clip)">
+          <rect x="42" y="24" width="156" height="156" fill="var(--blue)" />
+          <path d="M28 20H105V62Q72 109 36 69Z" fill="var(--sun)" />
+          <path d="M39 111 89 50 125 128H39Z" fill="#9bc5b7" />
+          <path d="M143 20H202V179H143Z" fill="url(#hero-u-stripe)" />
+          <path d="M36 138C73 103 101 116 117 150S153 187 169 190" fill="none" stroke="#fcf8ed" strokeWidth="4" />
+        </g>
       </g>
 
       <g data-technique="photoshop" className={active === 'photoshop' ? 'is-current' : undefined}>
@@ -43,7 +46,7 @@ export default function HeroUArtwork({ active, label }) {
 
       <g data-technique="indesign" className={active === 'indesign' ? 'is-current' : undefined}>
         <path d="M17 37H121L224 37V170H121L17 170Z" fill="#45231d" transform="translate(0 6)" />
-        <path d="M17 32H109Q118 32 121 36V167Q115 163 105 163H17Z" fill="#ffe561" />
+        <path d="M17 32H109Q118 32 121 36V167Q115 163 105 163H17Z" fill="var(--ochre-light)" />
         <path d="M121 36Q125 32 134 32H224V163H137Q126 163 121 167Z" fill="#fff3db" />
         <path d="M28 39V155M73 39V155M111 39V155M132 39V155M173 39V155M213 39V155M26 47H215M26 152H215" fill="none" stroke="#a03f3d" strokeOpacity=".48" strokeWidth=".7" />
         <use href="#hero-u-letter" transform="translate(47 32) scale(.62)" fill="#941f21" />

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Arrow, Dialog } from './components.jsx'
 import { events, links } from './siteData.js'
 
@@ -26,7 +26,7 @@ function EventList({ items }) {
                 <span>{shortMonthFormat.format(new Date(item.date))}</span><strong>{item.date.slice(-2)}</strong>
               </time>
               <span className="event-info"><span className="event-title">{item.title}</span><span>{item.category}</span></span>
-              <span className="event-action">Event details <Arrow /></span>
+              <span className="event-action"><span className="event-action-label">Event details</span><Arrow /></span>
             </button>
           </li>
         ))}
@@ -37,7 +37,7 @@ function EventList({ items }) {
           <p>{event.description}</p>
           {event.status === 'upcoming' && (
             registered ? <p className="notice" role="status">Registration preview complete. Reservations open when an event is published.</p> : (
-              <button className="button button--yellow" type="button" onClick={() => setRegistered(true)}>Preview registration <Arrow /></button>
+              <button className="button" type="button" onClick={() => setRegistered(true)}>Preview registration <Arrow /></button>
             )
           )}
         </Dialog>
@@ -131,7 +131,7 @@ function EventCalendar({ items, period }) {
                   <h4>{item.title}</h4>
                   <p className="detail-label">{item.category}</p>
                   <p>{item.description}</p>
-                  {item.status === 'upcoming' && <button type="button" className="button button--yellow" onClick={() => setRegistration(item)}>Preview registration <Arrow /></button>}
+                  {item.status === 'upcoming' && <button type="button" className="button" onClick={() => setRegistration(item)}>Preview registration <Arrow /></button>}
                 </article>
               ))}
             </>
@@ -150,8 +150,37 @@ function EventCalendar({ items, period }) {
 
 export default function Events({ period, onPeriodChange }) {
   const [view, setView] = useState('list')
+  const schedule = useRef(null)
+  const previousHeight = useRef(null)
   const visibleEvents = events.filter((item) => item.status === period).sort((a, b) => a.date.localeCompare(b.date))
   const listEvents = period === 'past' ? [...visibleEvents].reverse() : visibleEvents
+
+  function captureScheduleHeight() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    previousHeight.current = schedule.current.getBoundingClientRect().height
+  }
+
+  useLayoutEffect(() => {
+    const from = previousHeight.current
+    previousHeight.current = null
+    if (from === null) return
+
+    const panel = schedule.current.querySelector(`#schedule-${view}`)
+    const reveal = panel.animate([
+      { opacity: 0, transform: 'translateY(6px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ], { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)' })
+    const height = schedule.current.getBoundingClientRect().height
+    const resize = from === height ? null : schedule.current.animate([
+      { height: `${from}px`, overflow: 'clip' },
+      { height: `${height}px`, overflow: 'clip' },
+    ], { duration: 320, easing: 'cubic-bezier(.25, .8, .25, 1)' })
+
+    return () => {
+      reveal.cancel()
+      resize?.cancel()
+    }
+  }, [period, view])
 
   return (
     <section id="events" className="section events" aria-labelledby="events-title">
@@ -165,7 +194,10 @@ export default function Events({ period, onPeriodChange }) {
             <legend className="sr-only">Event schedule</legend>
             {['upcoming', 'past'].map((option) => (
               <label key={option} className="event-filter">
-                <input type="radio" name="event-period" value={option} checked={period === option} onChange={() => onPeriodChange(option)} />
+                <input type="radio" name="event-period" value={option} checked={period === option} onChange={() => {
+                  captureScheduleHeight()
+                  onPeriodChange(option)
+                }} />
                 <span>{option === 'upcoming' ? 'Upcoming' : 'Past events'}</span>
               </label>
             ))}
@@ -174,15 +206,24 @@ export default function Events({ period, onPeriodChange }) {
         <div className="schedule-toolbar">
           <p className="schedule-label">Preview schedule · {period === 'upcoming' ? 'Spring 2027' : 'Fall 2026'}</p>
           <div className="schedule-views" role="group" aria-label="Schedule view">
-            <button type="button" aria-pressed={view === 'list'} aria-controls="schedule-list" onClick={() => setView('list')}>List</button>
-            <button type="button" aria-pressed={view === 'calendar'} aria-controls="schedule-calendar" onClick={() => setView('calendar')}>Calendar</button>
+            {['list', 'calendar'].map((option) => (
+              <button key={option} type="button" aria-pressed={view === option} aria-controls={`schedule-${option}`} onClick={() => {
+                if (view === option) return
+                captureScheduleHeight()
+                setView(option)
+              }}>
+                {option === 'list' ? 'List' : 'Calendar'}
+              </button>
+            ))}
           </div>
         </div>
-        <div id="schedule-list" hidden={view !== 'list'}>
-          {listEvents.length ? <EventList key={period} items={listEvents} /> : <p>No events are listed.</p>}
-        </div>
-        <div id="schedule-calendar" hidden={view !== 'calendar'}>
-          {visibleEvents.length ? <EventCalendar key={period} items={visibleEvents} period={period} /> : <p>No events are listed.</p>}
+        <div ref={schedule} className="schedule-panels">
+          <div id="schedule-list" hidden={view !== 'list'}>
+            {listEvents.length ? <EventList key={period} items={listEvents} /> : <p>No events are listed.</p>}
+          </div>
+          <div id="schedule-calendar" hidden={view !== 'calendar'}>
+            {visibleEvents.length ? <EventCalendar key={period} items={visibleEvents} period={period} /> : <p>No events are listed.</p>}
+          </div>
         </div>
         <div className="section-tail">
           <p>Have an event or project to share with campus?</p>

@@ -34,7 +34,6 @@ function ProjectEntry({ project, lead = false }) {
           )}
         </figure>
         <div className="project-info">
-          {lead && project.featured && <p className="project-featured">Featured project</p>}
           <p className="detail-label">{project.medium}</p>
           <h3>{project.title}</h3>
           <p>{project.description}</p>
@@ -91,12 +90,12 @@ export default function Community() {
   return (
     <section id="community" className="section community" aria-labelledby="community-title">
       <div className="wrap">
-        <div className="section-heading exhibition-heading">
-          <div>
-            <h2 id="community-title">Our community</h2>
+        <div className="exhibition-heading">
+          <h2 id="community-title">Our community</h2>
+          <div className="exhibition-intro">
             <p>Student work from first drafts to finished pieces.</p>
+            <button className="button" type="button" onClick={startSubmission}>Submit a project <Arrow /></button>
           </div>
-          <button className="button button--yellow" type="button" onClick={startSubmission}>Submit a project <Arrow /></button>
         </div>
         {preview.length ? (
           <ul className="project-gallery" role="list" aria-label="Creative projects">
@@ -107,7 +106,7 @@ export default function Community() {
         ) : <p className="exhibition-empty">No projects are on display yet. Share yours to start the gallery.</p>}
         {collection.length > homeLimit && (
           <div className="exhibition-archive">
-            <button type="button" className="button button--yellow" onClick={() => setDialog('archive')}>View all {collection.length} projects <Arrow /></button>
+            <button type="button" className="button button--secondary" onClick={() => setDialog('archive')}>View all {collection.length} projects <Arrow /></button>
           </div>
         )}
         <div className="studio-notes">

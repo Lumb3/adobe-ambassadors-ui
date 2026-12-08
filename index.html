@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid" data-motion="live">
+<html lang="en" data-type="service" data-radius="round" data-buttons="solid" data-motion="live">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,18 +7,52 @@
     <meta name="description" content="Find creative workshops, student projects, and Adobe resources from the Adobe Student Ambassadors at the University of Utah." />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
-    <meta name="theme-color" content="#f5f1e8" />
+    <meta name="theme-color" content="#f9f5e9" />
     <meta property="og:title" content="Adobe Student Ambassadors | University of Utah" />
     <meta property="og:description" content="Find creative workshops, student projects, and Adobe resources at the University of Utah." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/assets/images/creative-commons-workshop.webp" />
-    <link rel="icon" href="/favicon.ico?v=3" type="image/x-icon" sizes="16x16 32x32 48x48 128x128" />
-    <link rel="apple-touch-icon" href="/images/ambassadors-icon.png?v=3" />
+    <link rel="icon" href="/favicon.ico?v=5" type="image/x-icon" sizes="16x16 32x32 48x48 128x128" />
+    <link rel="apple-touch-icon" href="/images/ambassadors-icon.png?v=5" />
     <link rel="preload" href="/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/motion/motion.css" />
-    <script>document.documentElement.classList.add('m-enter', 'm-enter-done')</script>
+    <style>
+      .intro-splash { display: none; }
+      .intro-loading .intro-splash {
+        --intro-fallback-header: 5rem;
+        --intro-x: calc(max(clamp(1.25rem, 5vw, 5rem), (100% - 82rem) / 2) + 1.3rem);
+        --intro-y: calc((var(--header-height, var(--intro-fallback-header)) - 1px) / 2);
+        position: fixed; inset: 0; z-index: 20; display: block;
+        pointer-events: none; background: #eadbff;
+        animation: intro-spread 630ms cubic-bezier(.45, 0, .28, 1) both;
+        transition: opacity 340ms cubic-bezier(.38, 0, .22, 1);
+      }
+      .intro-splash img {
+        position: absolute; inset: var(--intro-y) auto auto var(--intro-x);
+        width: 2.6rem; height: 2.6rem; translate: -50% -50%;
+      }
+      .intro-reveal .intro-splash { opacity: 0; }
+      @keyframes intro-spread {
+        from { clip-path: circle(1.85rem at var(--intro-x) var(--intro-y)); }
+        to { clip-path: circle(145vmax at var(--intro-x) var(--intro-y)); }
+      }
+      @media (max-width: 880px) { .intro-loading .intro-splash { --intro-fallback-header: 4.1rem; } }
+      @media (prefers-reduced-motion: reduce) { .intro-loading .intro-splash { display: none; } }
+    </style>
+    <script>
+      if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const root = document.documentElement
+        root.classList.add('intro-loading')
+        setTimeout(() => {
+          if (root.classList.contains('intro-loading')) {
+            root.classList.remove('intro-loading', 'intro-reveal')
+          }
+        }, 1400)
+      }
+    </script>
   </head>
   <body>
+    <div class="intro-splash" aria-hidden="true"><img src="/images/ambassadors-icon.png?v=5" width="42" height="42" alt="" /></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

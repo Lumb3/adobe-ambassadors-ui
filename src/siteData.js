@@ -38,12 +38,14 @@ export const events = [
 export const projects = [
   {
     id: 'holiday-card-designs',
+    featured: true,
     title: 'Holiday card designs',
     medium: 'Print design',
     description: 'A set of illustrated holiday cards from the Adobe Express workshop.',
-    image: '/assets/images/holiday-card-designs.jpg',
-    alt: 'Illustrated holiday cards arranged beside wooden reindeer on a table',
-    width: 660, height: 880, source: 'client',
+    image: '/assets/images/about-workshop-prints.webp',
+    srcSet: '/assets/images/about-workshop-prints-small.webp 720w, /assets/images/about-workshop-prints.webp 1440w',
+    alt: 'Four illustrated holiday cards arranged on a red background',
+    width: 1440, height: 960, source: 'client',
   },
   {
     id: 'holiday-workshop-poster',
@@ -56,7 +58,6 @@ export const projects = [
   },
   {
     id: 'field-notes',
-    featured: true,
     title: 'Field Notes from the Wasatch',
     medium: 'Sample zine',
     description: 'A pocket-size zine that turns foothill contours and trail notes into a two-color print.',
@@ -74,16 +75,23 @@ export const updates = [
 
 export const resources = [
   {
+    id: 'commons',
+    title: 'Adobe Creative Commons',
+    description: 'Find the University of Utah’s campus Adobe space and student support.',
+    image: '/assets/images/adobe-creative-commons-crop.jpg',
+    width: 704,
+    height: 1200,
+    alt: 'The Creative Commons sign and red Adobe logo on a yellow wall',
+    href: 'https://digitallearning.utah.edu/adobe/',
+  },
+  {
+    id: 'express',
     title: 'Adobe Express for students',
     description: 'Start a poster, presentation, or social graphic with free student tools.',
     href: 'https://www.adobe.com/express/learn/students?sdid=7WQ45TZ5&mv=social&_branch_match_id=1646349286975075717&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT0zJT0otLkgsyi7ILy7RSywo0MvJzMvWTy6McrQw8Kr080myrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUA6NmF%2BEUAAAA%3D',
   },
   {
-    title: 'Adobe Creative Commons',
-    description: 'Find the University of Utah’s campus Adobe space and student support.',
-    href: 'https://digitallearning.utah.edu/adobe/',
-  },
-  {
+    id: 'tutorials',
     title: 'Adobe Creative Cloud tutorials',
     description: 'Follow step-by-step lessons in design, photo editing, video, and more.',
     href: 'https://creativecloud.adobe.com/learn',
