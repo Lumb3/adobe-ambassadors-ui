@@ -49,7 +49,7 @@ const techniques = [
 
 export default function HeroU() {
   const [index, setIndex] = useState(0)
-  const [playing, setPlaying] = useState(false)
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const stage = useRef(null)
   const technique = techniques[index]
 

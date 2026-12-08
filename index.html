@@ -19,24 +19,52 @@
     <style>
       .intro-splash { display: none; }
       .intro-loading .intro-splash {
-        --intro-fallback-header: 5rem;
-        --intro-x: calc(max(clamp(1.25rem, 5vw, 5rem), (100% - 82rem) / 2) + 1.3rem);
-        --intro-y: calc((var(--header-height, var(--intro-fallback-header)) - 1px) / 2);
-        position: fixed; inset: 0; z-index: 20; display: block;
-        pointer-events: none; background: #eadbff;
-        animation: intro-spread 630ms cubic-bezier(.45, 0, .28, 1) both;
-        transition: opacity 340ms cubic-bezier(.38, 0, .22, 1);
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        background: #f9f5e9;
+        transition: translate 420ms cubic-bezier(.65, 0, .26, 1);
       }
-      .intro-splash img {
-        position: absolute; inset: var(--intro-y) auto auto var(--intro-x);
-        width: 2.6rem; height: 2.6rem; translate: -50% -50%;
+      .intro-print {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: clamp(9rem, 22vw, 13rem);
+        aspect-ratio: 4 / 3;
+        background: #f5ead1;
+        border: 1px solid #221b31;
       }
-      .intro-reveal .intro-splash { opacity: 0; }
-      @keyframes intro-spread {
-        from { clip-path: circle(1.85rem at var(--intro-x) var(--intro-y)); }
-        to { clip-path: circle(145vmax at var(--intro-x) var(--intro-y)); }
+      .intro-print::before, .intro-print::after {
+        content: '';
+        position: absolute;
       }
-      @media (max-width: 880px) { .intro-loading .intro-splash { --intro-fallback-header: 4.1rem; } }
+      .intro-print::before {
+        inset: 0;
+        background: linear-gradient(135deg, #fbd167 0 41%, #f5ead1 41% 58%, #ff795f 58%);
+        animation: intro-ink-pass 450ms 65ms cubic-bezier(.22, 1, .36, 1) both;
+      }
+      .intro-print::after {
+        --crop-mark: linear-gradient(#000 0 0) no-repeat;
+        inset: -.45rem;
+        border: 1px solid #221b31;
+        mask: var(--crop-mark) top left / 12px 12px,
+              var(--crop-mark) top right / 12px 12px,
+              var(--crop-mark) bottom left / 12px 12px,
+              var(--crop-mark) bottom right / 12px 12px;
+      }
+      .intro-print img {
+        position: relative;
+        width: 38%;
+        height: auto;
+        box-shadow: 3px 4px #221b31;
+        animation: intro-stamp 325ms 125ms cubic-bezier(.22, 1, .36, 1) both;
+      }
+      .intro-reveal .intro-splash { translate: 0 -100%; }
+      @keyframes intro-ink-pass { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+      @keyframes intro-stamp { from { opacity: 0; transform: translate(-.35rem, -.35rem) rotate(-8deg) scale(.85); } }
       @media (prefers-reduced-motion: reduce) { .intro-loading .intro-splash { display: none; } }
     </style>
     <script>
@@ -52,7 +80,9 @@
     </script>
   </head>
   <body>
-    <div class="intro-splash" aria-hidden="true"><img src="/images/ambassadors-icon.png?v=5" width="42" height="42" alt="" /></div>
+    <div class="intro-splash" aria-hidden="true">
+      <div class="intro-print"><img src="/images/ambassadors-icon.png?v=5" width="128" height="128" alt="" /></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
