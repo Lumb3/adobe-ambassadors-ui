@@ -37,7 +37,7 @@ function EventList({ items }) {
           <p>{event.description}</p>
           {event.status === 'upcoming' && (
             registered ? <p className="notice" role="status">Registration preview complete. Reservations open when an event is published.</p> : (
-              <button className="button" type="button" onClick={() => setRegistered(true)}>Preview registration <Arrow /></button>
+              <button className="button button--yellow" type="button" onClick={() => setRegistered(true)}>Preview registration <Arrow /></button>
             )
           )}
         </Dialog>
@@ -131,7 +131,7 @@ function EventCalendar({ items, period }) {
                   <h4>{item.title}</h4>
                   <p className="detail-label">{item.category}</p>
                   <p>{item.description}</p>
-                  {item.status === 'upcoming' && <button type="button" className="button" onClick={() => setRegistration(item)}>Preview registration <Arrow /></button>}
+                  {item.status === 'upcoming' && <button type="button" className="button button--yellow" onClick={() => setRegistration(item)}>Preview registration <Arrow /></button>}
                 </article>
               ))}
             </>

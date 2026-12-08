@@ -3,8 +3,9 @@ export const links = {
   promotion: 'https://docs.google.com/forms/d/e/1FAIpQLSelzFKUNNeiM1E8O-noQHDR_KPyCGBOoNzMC1SpJ-JXUKthfw/viewform',
   feedback: 'https://docs.google.com/forms/d/e/1FAIpQLSeYWJnaCX4dcdy8x1UOs00Jn5R7rZS_s4E9E5BeUUwGqyk4Mg/viewform',
   instagram: 'https://www.instagram.com/adobe.uofu/',
-  email: 'mailto:adobe_ambassadors@utah.edu',
 }
+
+export const contactEmail = 'adobe_ambassadors@utah.edu'
 
 export const events = [
   {
@@ -34,13 +35,37 @@ export const events = [
   },
 ]
 
-export const project = {
-  title: 'Field Notes from the Wasatch',
-  medium: 'Zine & print design',
-  description: 'A pocket-size zine that turns foothill contours and trail notes into a two-color print.',
-  image: '/images/wasatch-zine.jpg',
-  alt: 'A two-color zine with mountain contours and a loose print on a red table',
-}
+export const projects = [
+  {
+    id: 'holiday-card-designs',
+    title: 'Holiday card designs',
+    medium: 'Print design',
+    description: 'A set of illustrated holiday cards from the Adobe Express workshop.',
+    image: '/assets/images/holiday-card-designs.jpg',
+    alt: 'Illustrated holiday cards arranged beside wooden reindeer on a table',
+    width: 660, height: 880, source: 'client',
+  },
+  {
+    id: 'holiday-workshop-poster',
+    title: 'Holiday workshop poster',
+    medium: 'Poster design',
+    description: 'A red-and-cream poster made to invite students to the card workshop.',
+    image: '/assets/images/holiday-workshop-poster.jpg',
+    alt: 'Red and cream Adobe Ambassadors poster for the holiday card workshop',
+    width: 721, height: 900, source: 'client',
+  },
+  {
+    id: 'field-notes',
+    featured: true,
+    title: 'Field Notes from the Wasatch',
+    medium: 'Sample zine',
+    description: 'A pocket-size zine that turns foothill contours and trail notes into a two-color print.',
+    image: '/images/wasatch-zine.jpg',
+    srcSet: '/images/wasatch-zine-small.jpg 768w, /images/wasatch-zine.jpg 1280w',
+    alt: 'A two-color zine with mountain contours and a loose print on a red table',
+    width: 1280, height: 853, source: 'generated',
+  },
+]
 
 export const updates = [
   { title: 'Zine night recap', description: 'Our sample recap follows a one-sheet zine from sketch to folds and finished print.' },
@@ -66,8 +91,8 @@ export const resources = [
 ]
 
 export const board = [
-  { name: 'Maya Chen', major: 'Graphic Design', role: 'President' },
-  { name: 'Jordan Reyes', major: 'Film & Media Arts', role: 'Events Lead' },
-  { name: 'Samira Patel', major: 'Communication', role: 'Community Lead' },
-  { name: 'Eli Thompson', major: 'Computer Science', role: 'Resources Lead' },
+  { id: 'president', name: 'Maya Chen', major: 'Graphic Design', role: 'President', photo: null },
+  { id: 'events', name: 'Jordan Reyes', major: 'Film & Media Arts', role: 'Events Lead', photo: null },
+  { id: 'community', name: 'Samira Patel', major: 'Communication', role: 'Community Lead', photo: null },
+  { id: 'resources', name: 'Eli Thompson', major: 'Computer Science', role: 'Resources Lead', photo: null },
 ]
