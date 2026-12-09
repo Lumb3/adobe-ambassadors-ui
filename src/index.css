@@ -248,15 +248,32 @@ h4 { font-size: var(--type-body); font-weight: 800; line-height: 1.25; }
 .hero-line span { display: block; }
 .hero-lead { max-width: 38ch; text-wrap: pretty; color: #fffdf7ed; }
 .hero .button {
-  min-height: 3.15rem;
+  min-height: 3.25rem;
   margin-top: 1.4rem;
+  padding-inline: 1.3rem;
   border-radius: .3rem;
   background: var(--coral);
   color: var(--ink);
-  transition: background-color 180ms ease, transform 160ms ease;
+  transition: background-color 240ms ease, transform 150ms ease;
 }
-.hero .button:hover { background: var(--coral-light); transform: none; }
-.hero .button:active { background: #f26b54; transform: translateY(1px); }
+.hero .button:hover { background: var(--coral); transform: none; }
+.hero .button:focus-visible { --workshop-roll: -100%; background: var(--sun); }
+.workshop-cta-window { display: block; overflow: hidden; }
+.workshop-cta-track { display: block; position: relative; }
+.workshop-cta-track > [aria-hidden] { position: absolute; inset: 100% 0 auto; }
+
+@media (hover: hover) {
+  .hero .button:hover { --workshop-roll: -100%; background: var(--sun); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workshop-cta-track {
+    translate: 0 var(--workshop-roll, 0%);
+    transition: translate 300ms cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+.hero .button:active { background: #f26b54; transform: none; }
 
 .intro-loading:not(.intro-reveal) .hero-inner { visibility: hidden; }
 .intro-reveal .hero-line span { animation: hero-line-up 355ms 140ms cubic-bezier(.19, 1, .22, 1) both; }

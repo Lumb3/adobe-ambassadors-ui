@@ -114,7 +114,14 @@ function Hero({ onSeeEvents }) {
           </h1>
           <div className="hero-caption">
             <p className="hero-lead">Try new tools and make things with other University of Utah students. All majors are welcome.</p>
-            <ActionLink href="#events" onClick={onSeeEvents}>Find a workshop</ActionLink>
+            <ActionLink href="#events" onClick={onSeeEvents}>
+              <span className="workshop-cta-window">
+                <span className="workshop-cta-track">
+                  Find a workshop
+                  <span aria-hidden="true">Find a workshop</span>
+                </span>
+              </span>
+            </ActionLink>
           </div>
         </div>
         <HeroU playing={playing} onPlaybackChange={setPlaying} />
