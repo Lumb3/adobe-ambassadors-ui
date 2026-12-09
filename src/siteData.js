@@ -7,31 +7,49 @@ export const links = {
 
 export const contactEmail = 'adobe_ambassadors@utah.edu'
 
+const creativeCommons = {
+  name: 'Adobe Creative Commons',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Adobe+Creative+Commons+University+of+Utah',
+}
+
 export const events = [
   {
     id: 'poster-lab', date: '2027-01-21', status: 'upcoming',
+    startTime: '17:00', endTime: '18:30',
     title: 'Poster Lab', category: 'Design workshop',
     description: 'Bring an idea for a flyer and build a first draft in Adobe Express. We’ll work through layout, type, and color together.',
+    location: creativeCommons,
+    registrationUrl: 'https://example.com/?registration=poster-lab',
   },
   {
     id: 'photo-editing', date: '2027-02-04', status: 'upcoming',
+    startTime: '16:30', endTime: '18:00',
     title: 'Photo Editing Basics', category: 'Editing workshop',
     description: 'Bring three photos and try a simple Lightroom workflow for cropping, light, and color.',
+    location: creativeCommons,
+    registrationUrl: 'https://example.com/?registration=photo-editing',
   },
   {
     id: 'open-studio', date: '2027-02-18', status: 'upcoming',
+    startTime: '17:00', endTime: '19:00',
     title: 'Open Studio', category: 'Community meetup',
     description: 'Bring a work in progress or an idea you want to try. Swap feedback with other students and spend time making together.',
+    location: creativeCommons,
+    registrationUrl: 'https://example.com/?registration=open-studio',
   },
   {
     id: 'zine-night', date: '2026-11-19', status: 'past',
+    startTime: '17:30', endTime: '19:00',
     title: 'One-Sheet Zine Night', category: 'Print workshop',
     description: 'A fold-and-print session for making a tiny publication from a single sheet of paper.',
+    location: creativeCommons,
   },
   {
     id: 'intro-motion', date: '2026-10-22', status: 'past',
+    startTime: '16:00', endTime: '17:30',
     title: 'First Steps in Motion', category: 'Motion workshop',
     description: 'An introduction to keyframes and timing through a short animated title in After Effects.',
+    location: creativeCommons,
   },
 ]
 

@@ -1,48 +1,79 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Arrow, Dialog } from './components.jsx'
+import { Arrow } from './components.jsx'
 import { events, links } from './siteData.js'
 
 const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 const shortMonthFormat = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' })
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'UTC' })
+// Event times in the schedule are campus-local clock values.
+const timeFormat = new Intl.DateTimeFormat('en-US', { timeStyle: 'short', timeZone: 'UTC' })
 
-function EventList({ items }) {
-  const [event, setEvent] = useState(null)
-  const [registered, setRegistered] = useState(false)
-
-  function openEvent(item) {
-    setRegistered(false)
-    setEvent(item)
-  }
+function EventDetails({ item, inCalendar = false }) {
+  const start = item.startTime ? new Date(`${item.date}T${item.startTime}:00Z`) : null
+  const eventTime = start && (item.endTime
+    ? timeFormat.formatRange(start, new Date(`${item.date}T${item.endTime}:00Z`))
+    : timeFormat.format(start))
 
   return (
-    <>
-      <ul className="event-list">
-        {items.map((item) => (
-          <li key={item.id}>
-            <button className="event-row" type="button" onClick={() => openEvent(item)}>
+    <div className="event-ticket">
+      <div className="event-ticket-copy">
+        {inCalendar && (
+          <><h4>{item.title}</h4><p className="detail-label">{item.category}</p></>
+        )}
+        {eventTime && (
+          <p className="event-time">
+            <span className="event-clock" aria-hidden="true" />
+            <span>{eventTime} <abbr title="Mountain Time">MT</abbr></span>
+          </p>
+        )}
+        <p>{item.description}</p>
+      </div>
+      <div className="event-ticket-actions">
+        {item.location && (
+          <div className="event-venue">
+            <p>{item.location.name}</p>
+            <a className="text-link" href={item.location.mapsUrl}>Open in Google Maps <Arrow external /></a>
+          </div>
+        )}
+        {item.status === 'upcoming' && item.registrationUrl ? (
+          <a className="button" href={item.registrationUrl}>Registration preview <Arrow external /></a>
+        ) : <p className="detail-label">{item.status === 'past' ? 'Registration closed' : 'Registration opens soon'}</p>}
+      </div>
+    </div>
+  )
+}
+
+function EventList({ items }) {
+  const [selectedId, setSelectedId] = useState(null)
+
+  return (
+    <ul className="event-list">
+      {items.map((item) => {
+        const expanded = selectedId === item.id
+        const titleId = `event-title-${item.id}`
+        const detailsId = `event-details-${item.id}`
+
+        return (
+          <li key={item.id} onKeyDown={(event) => {
+            if (event.key !== 'Escape' || !expanded) return
+            setSelectedId(null)
+            event.currentTarget.querySelector('.event-row').focus()
+          }}>
+            <button className="event-row" type="button" aria-expanded={expanded} aria-controls={detailsId} onClick={() => setSelectedId(expanded ? null : item.id)}>
               <time dateTime={item.date}>
                 <span>{shortMonthFormat.format(new Date(item.date))}</span><strong>{item.date.slice(-2)}</strong>
               </time>
-              <span className="event-info"><span className="event-title">{item.title}</span><span>{item.category}</span></span>
-              <span className="event-action"><span className="event-action-label">Event details</span><Arrow /></span>
+              <span className="event-info"><span className="event-title" id={titleId}>{item.title}</span><span>{item.category}</span></span>
+              <span className="event-action" aria-hidden="true"><span className="event-action-label">{expanded ? 'Hide details' : 'Event details'}</span><Arrow /></span>
             </button>
+            <section id={detailsId} className="event-reveal" aria-labelledby={titleId} inert={!expanded}>
+              <div className="event-reveal-clip"><EventDetails item={item} /></div>
+            </section>
           </li>
-        ))}
-      </ul>
-      {event && (
-        <Dialog title={event.title} onClose={() => setEvent(null)}>
-          <p className="dialog-meta">{dateFormat.format(new Date(event.date))} · {event.category}</p>
-          <p>{event.description}</p>
-          {event.status === 'upcoming' && (
-            registered ? <p className="notice" role="status">Registration preview complete. Reservations open when an event is published.</p> : (
-              <button className="button" type="button" onClick={() => setRegistered(true)}>Preview registration <Arrow /></button>
-            )
-          )}
-        </Dialog>
-      )}
-    </>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -51,7 +82,6 @@ function EventCalendar({ items, period }) {
   const lastMonth = items.at(-1).date.slice(0, 7)
   const [month, setMonth] = useState(period === 'past' ? lastMonth : firstMonth)
   const [selectedDate, setSelectedDate] = useState(null)
-  const [registration, setRegistration] = useState(null)
   const start = new Date(`${month}-01T00:00:00Z`)
   const offset = start.getUTCDay()
   const daysInMonth = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0)).getUTCDate()
@@ -68,7 +98,6 @@ function EventCalendar({ items, period }) {
 
   const activeDate = selectedDate ?? eventsByDate.keys().next().value
   const activeEvents = eventsByDate.get(activeDate) ?? []
-  const activeDateLabel = activeDate ? dateFormat.format(new Date(activeDate)) : null
 
   function moveMonth(step) {
     const next = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + step, 1))
@@ -123,27 +152,18 @@ function EventCalendar({ items, period }) {
       <section className="calendar-details" id="calendar-details" aria-labelledby="calendar-details-title">
         <h3 id="calendar-details-title">Event details</h3>
         <div aria-live="polite">
-          {activeDateLabel ? (
+          {activeDate ? (
             <>
-              <time className="calendar-detail-date" dateTime={activeDate}>{activeDateLabel}</time>
+              <time className="sr-only" dateTime={activeDate}>{dateFormat.format(new Date(activeDate))}</time>
               {activeEvents.map((item) => (
                 <article className="calendar-event" key={item.id}>
-                  <h4>{item.title}</h4>
-                  <p className="detail-label">{item.category}</p>
-                  <p>{item.description}</p>
-                  {item.status === 'upcoming' && <button type="button" className="button" onClick={() => setRegistration(item)}>Preview registration <Arrow /></button>}
+                  <EventDetails item={item} inCalendar />
                 </article>
               ))}
             </>
           ) : <p>No events are listed for this month.</p>}
         </div>
       </section>
-      {registration && (
-        <Dialog title={registration.title} onClose={() => setRegistration(null)}>
-          <p className="dialog-meta">{dateFormat.format(new Date(registration.date))} · {registration.category}</p>
-          <p className="notice">Registration preview. Reservations open when an event is published.</p>
-        </Dialog>
-      )}
     </div>
   )
 }
