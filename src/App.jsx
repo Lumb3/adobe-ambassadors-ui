@@ -245,6 +245,24 @@ function backToTop(event) {
 
 function Contact({ home }) {
   const [copyStatus, setCopyStatus] = useState('')
+  const [revealed, setRevealed] = useState(null)
+  const content = useRef(null)
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+
+    const revealThreshold = .15
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= revealThreshold) {
+        setRevealed(true)
+      } else if (!entry.isIntersecting && entry.boundingClientRect.top >= window.innerHeight) {
+        setRevealed(false)
+      }
+    }, { threshold: [0, revealThreshold] })
+
+    observer.observe(content.current)
+    return () => observer.disconnect()
+  }, [])
 
   async function copyEmail() {
     try {
@@ -256,8 +274,8 @@ function Contact({ home }) {
   }
 
   return (
-    <footer id="contact" className="footer closing">
-      <div className="wrap">
+    <footer id="contact" className="footer" data-revealed={revealed ?? undefined}>
+      <div className="wrap" ref={content}>
         <div className="footer-main">
           <div><h2>Contact</h2><p>Questions, ideas, or something you’d like us to try?</p></div>
           <svg className="footer-art" viewBox="30 16 190 178" aria-hidden="true">
