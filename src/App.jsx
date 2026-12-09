@@ -89,7 +89,7 @@ function Hero({ onSeeEvents }) {
     }
 
     const deadline = window.setTimeout(reveal, Math.max(0, 800 - performance.now()))
-    document.fonts.load('950 1em "DM Sans"').catch(() => []).then(() => {
+    document.fonts.load('850 1em "DM Sans"').catch(() => []).then(() => {
       if (!cancelled) readyTimer = window.setTimeout(reveal, Math.max(0, 680 - performance.now()))
     })
     window.addEventListener('keydown', finish, { once: true })
@@ -109,13 +109,12 @@ function Hero({ onSeeEvents }) {
       <div className="wrap hero-inner">
         <div className="hero-copy">
           <h1 id="hero-title" tabIndex={-1}>
-            <span className="hero-line"><span>Creative</span></span>{' '}
-            <span className="hero-line"><span>workshops</span></span>{' '}
+            <span className="hero-line"><span>Creative workshops</span></span>{' '}
             <span className="hero-line"><span>for students</span></span>
           </h1>
           <div className="hero-caption">
-            <p className="hero-lead">Make things, try new tools, and meet creative people at the University of Utah. <span className="hero-eligibility">Open to all majors at the U.</span></p>
-            <ActionLink href="#events" onClick={onSeeEvents}>Find your next workshop</ActionLink>
+            <p className="hero-lead">Try new tools and make things with other University of Utah students. All majors are welcome.</p>
+            <ActionLink href="#events" onClick={onSeeEvents}>Find a workshop</ActionLink>
           </div>
         </div>
         <HeroU playing={playing} onPlaybackChange={setPlaying} />

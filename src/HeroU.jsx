@@ -49,7 +49,8 @@ const techniques = [
 export default function HeroU({ playing, onPlaybackChange }) {
   const [index, setIndex] = useState(0)
   const stage = useRef(null)
-  const technique = techniques[index]
+  const lesson = useRef(null)
+  const technique = techniques[index % techniques.length]
 
   useEffect(() => {
     if (!playing) return
@@ -60,7 +61,9 @@ export default function HeroU({ playing, onPlaybackChange }) {
     function updateTimer() {
       window.clearInterval(timer)
       if (visible && !document.hidden) {
-        timer = window.setInterval(() => setIndex((current) => (current + 1) % techniques.length), 3600)
+        timer = window.setInterval(() => {
+          if (!lesson.current.matches(':focus, :hover')) setIndex((current) => current + 1)
+        }, 3600)
       }
     }
 
@@ -80,7 +83,7 @@ export default function HeroU({ playing, onPlaybackChange }) {
   }, [playing])
 
   function nextArtwork() {
-    setIndex((current) => (current + 1) % techniques.length)
+    setIndex((current) => current + 1)
   }
 
   function remix() {
@@ -96,28 +99,23 @@ export default function HeroU({ playing, onPlaybackChange }) {
   return (
     <div className="hero-u" data-mode={technique.id} role="group" aria-label="Explore Adobe techniques">
       <div className="artboard-stage" ref={stage}>
-        <button type="button" className="artboard" onClick={remix} aria-labelledby="artboard-action">
-          <span className="artboard-canvas">
-            <HeroUArtwork active={technique.id} label={technique.artwork} />
-            <span className="artboard-selection" aria-hidden="true">
-              <i /><i /><i /><i />
-            </span>
-          </span>
-          <span id="artboard-action" className="artboard-action">Remix the U</span>
-        </button>
-        <button type="button" className="artboard-playback" onClick={togglePlayback} aria-label={playing ? 'Pause hero motion' : 'Play hero motion'} data-playing={playing}>
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-            <path fill="currentColor" d={playing ? 'M3 2h3v12H3Zm7 0h3v12h-3Z' : 'M4 2l10 6-10 6Z'} />
-          </svg>
-        </button>
+        <HeroUArtwork active={technique.id} label={technique.artwork} remixed={index > 0} />
       </div>
       <div className="artboard-tools">
-        <p className="artboard-mode" role="status" aria-live={playing ? 'off' : undefined}>
-          {technique.app}<span className="sr-only">. {technique.artwork}</span>
-        </p>
-        <a className="hero-u-lesson text-link" href={technique.href}>
-          Learn to {technique.lesson}
-        </a>
+        <div className="artboard-actions">
+          <button type="button" className="artboard-action" onClick={remix}>Remix the U</button>
+          <button type="button" className="artboard-playback" onClick={togglePlayback} aria-label={playing ? 'Pause hero motion' : 'Play hero motion'} data-playing={playing}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d={playing ? 'M3 2h3v12H3Zm7 0h3v12h-3Z' : 'M4 2l10 6-10 6Z'} />
+            </svg>
+          </button>
+        </div>
+        <div className="artboard-details">
+          <p className="artboard-mode" role="status" aria-live={playing ? 'off' : 'polite'}>
+            {technique.app}<span className="sr-only">. {technique.artwork}</span>
+          </p>
+          <a ref={lesson} className="hero-u-lesson" href={technique.href}>Learn to {technique.lesson}</a>
+        </div>
       </div>
     </div>
   )
