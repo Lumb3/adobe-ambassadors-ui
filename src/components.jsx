@@ -1,11 +1,7 @@
-export function Arrow({ external = false, className = '' }) {
-  return <span className={`arrow ${className}`} aria-hidden="true">{external ? '↗' : '→'}</span>
-}
-
-export function ActionLink({ href, children, external = false, onClick }) {
+export function ActionLink({ href, children, onClick }) {
   return (
     <a className="button btn" href={href} onClick={onClick}>
-      {children}<Arrow external={external} />
+      {children}
     </a>
   )
 }

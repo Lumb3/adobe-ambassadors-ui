@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Arrow } from './components.jsx'
 import { events, links } from './siteData.js'
 
 const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -33,11 +32,11 @@ function EventDetails({ item, inCalendar = false }) {
         {item.location && (
           <div className="event-venue">
             <p>{item.location.name}</p>
-            <a className="text-link" href={item.location.mapsUrl}>Open in Google Maps <Arrow external /></a>
+            <a className="text-link" href={item.location.mapsUrl}>Open in Google Maps</a>
           </div>
         )}
         {item.status === 'upcoming' && item.registrationUrl ? (
-          <a className="button" href={item.registrationUrl}>Registration preview <Arrow external /></a>
+          <a className="button" href={item.registrationUrl}>Registration preview</a>
         ) : <p className="detail-label">{item.status === 'past' ? 'Registration closed' : 'Registration opens soon'}</p>}
       </div>
     </div>
@@ -65,7 +64,7 @@ function EventList({ items }) {
                 <span>{shortMonthFormat.format(new Date(item.date))}</span><strong>{item.date.slice(-2)}</strong>
               </time>
               <span className="event-info"><span className="event-title" id={titleId}>{item.title}</span><span>{item.category}</span></span>
-              <span className="event-action" aria-hidden="true"><span className="event-action-label">{expanded ? 'Hide details' : 'Event details'}</span><Arrow /></span>
+              <span className="event-action" aria-hidden="true"><span className="event-action-label">{expanded ? 'Hide details' : 'Event details'}</span><span className="event-disclosure" /></span>
             </button>
             <section id={detailsId} className="event-reveal" aria-labelledby={titleId} inert={!expanded}>
               <div className="event-reveal-clip"><EventDetails item={item} /></div>
@@ -138,7 +137,7 @@ function EventCalendar({ items, period }) {
                         <button className="calendar-day" type="button" aria-pressed={activeDate === date} aria-controls="calendar-details" aria-label={`${dateFormat.format(new Date(date))}, ${dayEvents.map((item) => item.title).join(', ')}`} onClick={() => setSelectedDate(date)}>
                           <time dateTime={date}>{day}</time>
                           <span className="calendar-event-name" aria-hidden="true">{dayEvents[0].title}{dayEvents.length > 1 && ` +${dayEvents.length - 1}`}</span>
-                          <span className="calendar-event-dot" aria-hidden="true" />
+                          <span className="calendar-event-mark" aria-hidden="true" />
                         </button>
                       ) : <time className="calendar-date" dateTime={date}>{day}</time>}
                     </td>
@@ -224,7 +223,7 @@ export default function Events({ period, onPeriodChange }) {
           </fieldset>
         </div>
         <div className="schedule-toolbar">
-          <p className="schedule-label">Preview schedule · {period === 'upcoming' ? 'Spring 2027' : 'Fall 2026'}</p>
+          <p className="schedule-label">{period === 'upcoming' ? 'Spring 2027 preview schedule' : 'Fall 2026 preview schedule'}</p>
           <div className="schedule-views" role="group" aria-label="Schedule view">
             {['list', 'calendar'].map((option) => (
               <button key={option} type="button" aria-pressed={view === option} aria-controls={`schedule-${option}`} onClick={() => {
@@ -247,7 +246,7 @@ export default function Events({ period, onPeriodChange }) {
         </div>
         <div className="section-tail">
           <p>Have an event or project to share with campus?</p>
-          <a className="text-link" href={links.promotion}>Request promotion <Arrow external /></a>
+          <a className="text-link" href={links.promotion}>Request promotion</a>
         </div>
       </div>
     </section>

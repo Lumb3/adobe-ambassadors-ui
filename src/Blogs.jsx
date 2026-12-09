@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { Arrow } from './components.jsx'
 import { posts } from './blogData.js'
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
@@ -20,24 +19,23 @@ function PostCover({ cover, sizes, loading }) {
   )
 }
 
-function PostLink({ post, showCover = false }) {
+function PostEntry({ post, featured = false }) {
   return (
-    <a className="blog-link" href={`/?post=${encodeURIComponent(post.slug)}`} aria-labelledby={`blog-${post.slug}`}>
-      {showCover && post.cover && <PostCover cover={post.cover} sizes="(max-width: 700px) 90vw, 45vw" loading="lazy" />}
-      <div className="blog-link-copy">
-        <PostMeta post={post} />
-        <h3 id={`blog-${post.slug}`}>{post.title}</h3>
+    <article className={featured ? 'blog-entry blog-feature' : 'blog-entry'}>
+      {featured && post.cover && <PostCover cover={post.cover} sizes="(max-width: 700px) 90vw, 45vw" loading="lazy" />}
+      <div>
+        <h3><a className="blog-link" id={`blog-${post.slug}`} href={`/?post=${encodeURIComponent(post.slug)}`}>{post.title}</a></h3>
         <p>{post.summary}</p>
+        <PostMeta post={post} />
       </div>
-      <Arrow />
-    </a>
+    </article>
   )
 }
 
 function PostList({ entries, className, label }) {
   return (
     <ul className={className} role="list" aria-label={label}>
-      {entries.map((post) => <li key={post.slug}><PostLink post={post} /></li>)}
+      {entries.map((post) => <li key={post.slug}><PostEntry post={post} /></li>)}
     </ul>
   )
 }
@@ -58,7 +56,7 @@ export default function Blogs() {
         </div>
         {latest ? (
           <div className="blog-index">
-            <article className="blog-feature"><PostLink post={latest} showCover /></article>
+            <PostEntry post={latest} featured />
             {recentPosts.length > 0 && <PostList entries={recentPosts} className="blog-list" label="Recent posts" />}
             {earlierPosts.length > 0 && <PostList entries={earlierPosts} className="blog-list blog-earlier" label="Earlier posts" />}
           </div>
@@ -79,11 +77,11 @@ export function BlogPost({ slug, animate }) {
   return (
     <div className="blog-page">
       <article className={`wrap blog-reading${animate ? ' blog-reading--enter' : ''}`} aria-labelledby="post-title">
-        <a className="text-link blog-back" href="/#blogs"><span aria-hidden="true">←</span> Back to Blogs</a>
+        <a className="text-link blog-back" href="/#blogs">Back to Blogs</a>
         <header className="blog-post-header">
-          {post && <PostMeta post={post} />}
           <h1 id="post-title" tabIndex={-1}>{title}</h1>
           <p>{post?.summary ?? 'This post may have moved or been removed.'}</p>
+          {post && <PostMeta post={post} />}
         </header>
         {post?.cover && <PostCover cover={post.cover} sizes="(max-width: 920px) 90vw, 52rem" />}
         {post && (

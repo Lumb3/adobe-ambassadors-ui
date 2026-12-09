@@ -17,7 +17,7 @@ Open the URL printed by Vite, typically `http://localhost:5173`.
 
 `index.html` is Vite’s HTML entry point. `src/main.jsx` mounts React and `src/App.jsx` assembles the site’s sections. Edit sample events and board members in `src/siteData.js`. The application, promotion, and feedback links go to the forms listed in the project brief.
 
-Add staff entries to the `board` array in `src/siteData.js`. Give each entry a unique `id` and add its name, role, and major. For portraits, put the image in `public/assets/images/` and set the member’s `photo` to the corresponding `/assets/images/` URL. Use a centered head-and-shoulders portrait with room around the face. The layout cycles portrait treatments for new entries and uses initials until a portrait is available.
+Add staff entries to the `board` array in `src/siteData.js`. Give each entry a unique `id` and add its name, role, and major. For portraits, put the image in `public/assets/images/` and set the member’s `photo` to the corresponding `/assets/images/` URL. Use a centered head-and-shoulders portrait with room around the face. The layout uses initials until a portrait is available.
 
 Add posts to `src/blogData.js` in newest-first order. Each post needs a unique `slug`, title, category, date in `YYYY-MM-DD` format, summary, and body paragraphs. The first post leads the homepage list, the next three appear beside it on wider screens, and earlier posts continue below. An optional cover image needs descriptive alt text and its native dimensions. Post links open a separate reading page at `/?post=your-post-slug`.
 

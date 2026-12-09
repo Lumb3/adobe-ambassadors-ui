@@ -2,9 +2,10 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 're
 import { flushSync } from 'react-dom'
 import Blogs, { BlogPost } from './Blogs.jsx'
 import Events from './Events.jsx'
+import HeroFilm from './HeroFilm.jsx'
 import HeroU from './HeroU.jsx'
 import { letter } from './HeroUArtwork.jsx'
-import { ActionLink, Arrow, Brand } from './components.jsx'
+import { ActionLink, Brand } from './components.jsx'
 import { board, contactEmail, links, resources } from './siteData.js'
 
 const navigation = [
@@ -50,7 +51,7 @@ function Header({ home }) {
         </button>
         <nav id="site-navigation" className={open ? 'nav is-open' : 'nav'} aria-label="Main navigation">
           {navigation.map(([label, hash]) => <a key={hash} href={`${page}${hash}`} onClick={goToSection}>{label}</a>)}
-          <a className="nav-join" href={`${page}#get-involved`} onClick={goToSection}>Get involved <Arrow external /></a>
+          <a className="nav-join" href={`${page}#get-involved`} onClick={goToSection}>Get involved</a>
         </nav>
       </div>
     </header>
@@ -58,6 +59,17 @@ function Header({ home }) {
 }
 
 function Hero({ onSeeEvents }) {
+  const [playing, setPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData)
+
+  useEffect(() => {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)')
+    function reduceMotion() {
+      if (preference.matches) setPlaying(false)
+    }
+    preference.addEventListener('change', reduceMotion)
+    return () => preference.removeEventListener('change', reduceMotion)
+  }, [])
+
   useEffect(() => {
     const root = document.documentElement
     if (!root.classList.contains('intro-loading')) return
@@ -93,9 +105,9 @@ function Hero({ onSeeEvents }) {
 
   return (
     <section id="home" className="hero" data-enter aria-labelledby="hero-title">
+      <HeroFilm playing={playing} />
       <div className="wrap hero-inner">
         <div className="hero-copy">
-          <p className="hero-campus">Adobe Student Ambassadors at the U</p>
           <h1 id="hero-title" tabIndex={-1}>
             <span className="hero-line"><span>Creative</span></span>{' '}
             <span className="hero-line"><span>workshops</span></span>{' '}
@@ -106,7 +118,7 @@ function Hero({ onSeeEvents }) {
             <ActionLink href="#events" onClick={onSeeEvents}>Find your next workshop</ActionLink>
           </div>
         </div>
-        <HeroU />
+        <HeroU playing={playing} onPlaybackChange={setPlaying} />
       </div>
     </section>
   )
@@ -116,10 +128,7 @@ function Resources() {
   return (
     <section id="resources" className="section resources" aria-labelledby="resources-title">
       <div className="wrap">
-        <div className="resources-heading">
-          <h2 id="resources-title">Creative resources</h2>
-          <p>Make a first draft, find a place to work, or learn an Adobe tool.</p>
-        </div>
+        <h2 id="resources-title" className="resources-heading">Creative resources</h2>
         <ul className="resource-list">
           {resources.map((resource) => (
             <li key={resource.href} data-resource={resource.id}>
@@ -127,7 +136,6 @@ function Resources() {
                 {resource.image && <img className="resource-photo" src={resource.image} width={resource.width} height={resource.height} alt={resource.alt} loading="lazy" decoding="async" />}
                 <div className="resource-copy">
                   <div><h3>{resource.title}</h3><p>{resource.description}</p></div>
-                  <Arrow external />
                 </div>
               </a>
             </li>
@@ -138,15 +146,13 @@ function Resources() {
   )
 }
 
-const portraitStyles = ['vector', 'motion', 'print', 'halftone']
-
-function BoardMember({ member, position }) {
+function BoardMember({ member }) {
   const [failedPhoto, setFailedPhoto] = useState(null)
   const initials = member.name.trim().split(/\s+/).slice(0, 2).map((part) => Array.from(part)[0]).join('')
   const photo = member.photo !== failedPhoto ? member.photo : null
 
   return (
-    <li className="board-member" data-portrait-style={portraitStyles[position % portraitStyles.length]}>
+    <li className="board-member">
       <div className={`board-portrait${photo ? ' has-photo' : ''}`} aria-hidden="true">
         <div className="board-portrait-media">
           {photo ? (
@@ -191,7 +197,7 @@ function About() {
         <div className="board">
           <h3 id="board-title" className="board-heading">Executive board</h3>
           <ul className="board-list" role="list" aria-labelledby="board-title">
-            {board.map((member, position) => <BoardMember key={member.id} member={member} position={position} />)}
+            {board.map((member) => <BoardMember key={member.id} member={member} />)}
           </ul>
         </div>
       </div>
@@ -203,23 +209,25 @@ function GetInvolved() {
   return (
     <section id="get-involved" className="section involved" aria-labelledby="involved-title">
       <div className="wrap">
-        <div className="involved-intro">
-          <h2 id="involved-title">Get involved</h2>
-          <p>Bring an idea, a draft, or just your curiosity. There’s room for all three.</p>
-        </div>
         <div className="involved-layout">
-          <div className="involved-invitation">
-            <h3>Become an ambassador</h3>
-            <p>Meet other students and help bring creative workshops to campus.</p>
-            <ActionLink href={links.application} external>Apply as an ambassador</ActionLink>
+          <div className="involved-copy">
+            <div className="involved-intro">
+              <h2 id="involved-title">Get involved</h2>
+              <p>Bring an idea, a draft, or just your curiosity. There’s room for all three.</p>
+            </div>
+            <div className="involved-invitation">
+              <h3>Become an ambassador</h3>
+              <p>Meet other students and help bring creative workshops to campus.</p>
+              <ActionLink href={links.application}>Apply as an ambassador</ActionLink>
+            </div>
           </div>
           <figure className="involved-photo">
             <img src="/assets/images/ambassador-table.jpg" width="1120" height="840" alt="The Adobe Student Ambassadors table with student publication samples and event materials" loading="lazy" decoding="async" />
           </figure>
         </div>
         <ul className="opportunities">
-          <li><h3>Join the executive board</h3><p>Plan events, support student projects, and help shape the program.</p><a className="text-link" href={links.application}>Apply to the board <Arrow external /></a></li>
-          <li><h3>Follow the community</h3><p>See what we’re making and get updates between workshops.</p><a className="text-link" href={links.instagram}>Find us on Instagram <Arrow external /></a></li>
+          <li><h3>Join the executive board</h3><p>Plan events, support student projects, and help shape the program.</p><a className="text-link" href={links.application}>Apply to the board</a></li>
+          <li><h3>Follow the community</h3><p>See what we’re making and get updates between workshops.</p><a className="text-link" href={links.instagram}>Find us on Instagram</a></li>
         </ul>
       </div>
     </section>
@@ -259,7 +267,7 @@ function Contact({ home }) {
           </svg>
           <div className="footer-actions">
             <button className="text-link copy-email" type="button" onClick={copyEmail}>Copy email address</button>
-            <a className="text-link" href={links.feedback}>Share feedback <Arrow external /></a>
+            <a className="text-link" href={links.feedback}>Share feedback</a>
             <div className="copy-email-status" role="status">
               {copyStatus === 'copied' && 'Email address copied.'}
               {copyStatus === 'manual' && <>Copy the address manually.<br />{contactEmail}</>}
@@ -268,7 +276,7 @@ function Contact({ home }) {
         </div>
         <div className="footer-base">
           <Brand footer href={home ? '#home' : '/#home'} />
-          <a className="text-link back-to-top" href={home ? '#home' : '#main'} onClick={home ? backToTop : undefined}>Back to top <span aria-hidden="true">↑</span></a>
+          <a className="text-link back-to-top" href={home ? '#home' : '#main'} onClick={home ? backToTop : undefined}>Back to top</a>
         </div>
       </div>
     </footer>
@@ -366,10 +374,10 @@ export default function App() {
       return
     }
 
-    const blogReturn = { top: window.scrollY, postId: link.getAttribute('aria-labelledby') }
+    const blogReturn = { top: window.scrollY, postId: link.id }
     // Restore the list position when it has been rendered for the return transition.
     window.history.scrollRestoration = 'manual'
-    window.history.replaceState({ ...window.history.state, blogReturn }, '')
+    window.history.replaceState({ ...window.history.state, blogReturn }, '', '#blogs')
 
     animateBlogNavigation(() => {
       window.history.pushState({ fromBlogs: true }, '', destination)

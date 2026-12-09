@@ -81,7 +81,6 @@ export default function HeroUArtwork({ active, label }) {
           <path d="M58 60C62 99 48 111 87 151S144 159 154 177M172 18C172 49 188 63 174 98" fill="none" stroke="#fff2e6" strokeOpacity=".5" strokeWidth="5" strokeLinecap="round" />
           <path d="M49 86C47 114 63 134 97 155M183 43C178 69 190 83 177 105" fill="none" stroke="#695f9d" strokeOpacity=".25" strokeWidth="2" strokeLinecap="round" />
         </g>
-        <path d="M30 46h.01m1 64h.01m11 35h.01m16 16h.01m149-115h.01m8 39h.01m-10 51h.01m-16 22h.01" stroke="#ffb58f" strokeWidth="3" strokeLinecap="round" />
       </g>
     </svg>
   )

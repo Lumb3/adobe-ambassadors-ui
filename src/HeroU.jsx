@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { Arrow } from './components.jsx'
 import HeroUArtwork from './HeroUArtwork.jsx'
 
 const techniques = [
@@ -47,9 +46,8 @@ const techniques = [
   },
 ]
 
-export default function HeroU() {
+export default function HeroU({ playing, onPlaybackChange }) {
   const [index, setIndex] = useState(0)
-  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const stage = useRef(null)
   const technique = techniques[index]
 
@@ -86,13 +84,13 @@ export default function HeroU() {
   }
 
   function remix() {
-    setPlaying(false)
+    onPlaybackChange(false)
     nextArtwork()
   }
 
   function togglePlayback() {
     if (!playing) nextArtwork()
-    setPlaying((current) => !current)
+    onPlaybackChange(!playing)
   }
 
   return (
@@ -105,9 +103,9 @@ export default function HeroU() {
               <i /><i /><i /><i />
             </span>
           </span>
-          <span id="artboard-action" className="artboard-action">Remix the U <span aria-hidden="true">→</span></span>
+          <span id="artboard-action" className="artboard-action">Remix the U</span>
         </button>
-        <button type="button" className="artboard-playback" onClick={togglePlayback} aria-label={playing ? 'Pause artwork playback' : 'Play artwork automatically'} data-playing={playing}>
+        <button type="button" className="artboard-playback" onClick={togglePlayback} aria-label={playing ? 'Pause hero motion' : 'Play hero motion'} data-playing={playing}>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
             <path fill="currentColor" d={playing ? 'M3 2h3v12H3Zm7 0h3v12h-3Z' : 'M4 2l10 6-10 6Z'} />
           </svg>
@@ -118,7 +116,7 @@ export default function HeroU() {
           {technique.app}<span className="sr-only">. {technique.artwork}</span>
         </p>
         <a className="hero-u-lesson text-link" href={technique.href}>
-          <span>Learn to {technique.lesson}</span><Arrow external />
+          Learn to {technique.lesson}
         </a>
       </div>
     </div>
