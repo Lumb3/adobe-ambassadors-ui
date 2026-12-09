@@ -35,44 +35,6 @@ export const events = [
   },
 ]
 
-export const projects = [
-  {
-    id: 'holiday-card-designs',
-    featured: true,
-    title: 'Holiday card designs',
-    medium: 'Print design',
-    description: 'A set of illustrated holiday cards from the Adobe Express workshop.',
-    image: '/assets/images/about-workshop-prints.webp',
-    srcSet: '/assets/images/about-workshop-prints-small.webp 720w, /assets/images/about-workshop-prints.webp 1440w',
-    alt: 'Four illustrated holiday cards arranged on a red background',
-    width: 1440, height: 960, source: 'client',
-  },
-  {
-    id: 'holiday-workshop-poster',
-    title: 'Holiday workshop poster',
-    medium: 'Poster design',
-    description: 'A red-and-cream poster made to invite students to the card workshop.',
-    image: '/assets/images/holiday-workshop-poster.jpg',
-    alt: 'Red and cream Adobe Ambassadors poster for the holiday card workshop',
-    width: 721, height: 900, source: 'client',
-  },
-  {
-    id: 'field-notes',
-    title: 'Field Notes from the Wasatch',
-    medium: 'Sample zine',
-    description: 'A pocket-size zine that turns foothill contours and trail notes into a two-color print.',
-    image: '/images/wasatch-zine.jpg',
-    srcSet: '/images/wasatch-zine-small.jpg 768w, /images/wasatch-zine.jpg 1280w',
-    alt: 'A two-color zine with mountain contours and a loose print on a red table',
-    width: 1280, height: 853, source: 'generated',
-  },
-]
-
-export const updates = [
-  { title: 'Zine night recap', description: 'Our sample recap follows a one-sheet zine from sketch to folds and finished print.' },
-  { title: 'Open Studio signups', description: 'The sample schedule now includes a meetup for works in progress.' },
-]
-
 export const resources = [
   {
     id: 'commons',

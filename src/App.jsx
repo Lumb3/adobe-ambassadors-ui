@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import Community from './Community.jsx'
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import Blogs, { BlogPost } from './Blogs.jsx'
 import Events from './Events.jsx'
 import HeroU from './HeroU.jsx'
 import { letter } from './HeroUArtwork.jsx'
@@ -7,12 +8,13 @@ import { ActionLink, Arrow, Brand } from './components.jsx'
 import { board, contactEmail, links, resources } from './siteData.js'
 
 const navigation = [
-  ['Events', '#events'], ['Community', '#community'], ['Resources', '#resources'], ['About', '#about'], ['Contact', '#contact'],
+  ['Events', '#events'], ['Blogs', '#blogs'], ['Resources', '#resources'], ['About', '#about'], ['Contact', '#contact'],
 ]
 
-function Header() {
+function Header({ home }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
+  const page = home ? '' : '/'
 
   function closeOnEscape(event) {
     if (event.key === 'Escape' && open) {
@@ -22,7 +24,7 @@ function Header() {
   }
 
   function goToSection(event) {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (!home || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 
     const hash = event.currentTarget.hash
     const destination = document.getElementById(hash.slice(1))
@@ -42,13 +44,13 @@ function Header() {
   return (
     <header className="site-header" onKeyDown={closeOnEscape}>
       <div className="wrap header-inner">
-        <Brand onClick={goToSection} />
+        <Brand href={`${page}#home`} onClick={goToSection} />
         <button ref={toggle} type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Menu'} <span className="menu-glyph" aria-hidden="true" />
         </button>
         <nav id="site-navigation" className={open ? 'nav is-open' : 'nav'} aria-label="Main navigation">
-          {navigation.map(([label, href]) => <a key={href} href={href} onClick={goToSection}>{label}</a>)}
-          <a className="nav-join" href="#get-involved" onClick={goToSection}>Get involved <Arrow external /></a>
+          {navigation.map(([label, hash]) => <a key={hash} href={`${page}${hash}`} onClick={goToSection}>{label}</a>)}
+          <a className="nav-join" href={`${page}#get-involved`} onClick={goToSection}>Get involved <Arrow external /></a>
         </nav>
       </div>
     </header>
@@ -170,7 +172,7 @@ function About() {
           <div className="about-copy">
             <h2 id="about-title">About us</h2>
             <p className="about-statement">We try creative tools, share what we learn, and help each other finish projects.</p>
-            <p>We’re University of Utah students. Every major and skill level is welcome.</p>
+            <p>We’re University of Utah students, and you don’t need prior experience to join us.</p>
           </div>
           <img
             className="about-photo"
@@ -234,7 +236,7 @@ function backToTop(event) {
   window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
 }
 
-function Contact() {
+function Contact({ home }) {
   const [copyStatus, setCopyStatus] = useState('')
 
   async function copyEmail() {
@@ -265,37 +267,128 @@ function Contact() {
           </div>
         </div>
         <div className="footer-base">
-          <Brand footer />
-          <a className="text-link back-to-top" href="#home" onClick={backToTop}>Back to top <span aria-hidden="true">↑</span></a>
+          <Brand footer href={home ? '#home' : '/#home'} />
+          <a className="text-link back-to-top" href={home ? '#home' : '#main'} onClick={home ? backToTop : undefined}>Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </footer>
   )
 }
 
-export default function App() {
+function Home() {
   const [eventPeriod, setEventPeriod] = useState('upcoming')
 
   useLayoutEffect(() => {
+    const previous = window.history.state?.blogReturn
+    if (previous) {
+      window.scrollTo({ top: previous.top, behavior: 'instant' })
+      const frame = requestAnimationFrame(() => {
+        document.getElementById(previous.postId)?.closest('a')?.focus({ preventScroll: true })
+      })
+      return () => cancelAnimationFrame(frame)
+    }
+
     const id = window.location.hash.slice(1)
     if (!id || id === 'home') return
     // The fragment target is available once React has mounted the page.
-    document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    document.getElementById(id === 'community' ? 'blogs' : id)?.scrollIntoView({ block: 'start', behavior: 'instant' })
   }, [])
 
   return (
     <>
+      <Hero onSeeEvents={() => setEventPeriod('upcoming')} />
+      <Events period={eventPeriod} onPeriodChange={setEventPeriod} />
+      <Blogs />
+      <Resources />
+      <About />
+      <GetInvolved />
+    </>
+  )
+}
+
+function readPage() {
+  return { slug: new URLSearchParams(window.location.search).get('post'), animate: true }
+}
+
+function canAnimateBlogNavigation() {
+  return typeof document.startViewTransition === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+export default function App() {
+  const [{ slug, animate }, setPage] = useState(readPage)
+  const activeTransition = useRef(null)
+  const openedPostHere = useRef(false)
+  const home = slug === null
+
+  function animateBlogNavigation(update) {
+    activeTransition.current?.skipTransition()
+    const transition = document.startViewTransition(update)
+    activeTransition.current = transition
+    transition.finished.finally(() => {
+      if (activeTransition.current === transition) activeTransition.current = null
+    })
+  }
+
+  const restorePage = useEffectEvent(() => {
+    const next = readPage()
+    const update = () => flushSync(() => setPage(next))
+    const returningToBlogs = !home && next.slug === null && (window.history.state?.blogReturn || window.location.hash === '#blogs')
+
+    if (returningToBlogs && canAnimateBlogNavigation()) animateBlogNavigation(update)
+    else update()
+  })
+
+  useEffect(() => {
+    const onPopState = () => restorePage()
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  function followBlogLink(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const link = event.target.closest('.blog-link, .blog-back')
+    if (!link || !canAnimateBlogNavigation()) return
+
+    event.preventDefault()
+    if (activeTransition.current) return
+    const destination = new URL(link.href)
+
+    if (!home) {
+      if (openedPostHere.current && window.history.state?.fromBlogs) {
+        window.history.back()
+      } else {
+        animateBlogNavigation(() => {
+          window.history.pushState(null, '', destination)
+          flushSync(() => setPage(readPage()))
+          document.getElementById('blogs-title').focus({ preventScroll: true })
+        })
+      }
+      return
+    }
+
+    const blogReturn = { top: window.scrollY, postId: link.getAttribute('aria-labelledby') }
+    // Restore the list position when it has been rendered for the return transition.
+    window.history.scrollRestoration = 'manual'
+    window.history.replaceState({ ...window.history.state, blogReturn }, '')
+
+    animateBlogNavigation(() => {
+      window.history.pushState({ fromBlogs: true }, '', destination)
+      window.history.scrollRestoration = 'auto'
+      openedPostHere.current = true
+      flushSync(() => setPage({ slug: destination.searchParams.get('post'), animate: false }))
+      document.getElementById('post-title').focus({ preventScroll: true })
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    })
+  }
+
+  return (
+    <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Header />
-      <main id="main" tabIndex={-1}>
-        <Hero onSeeEvents={() => setEventPeriod('upcoming')} />
-        <Events period={eventPeriod} onPeriodChange={setEventPeriod} />
-        <Community />
-        <Resources />
-        <About />
-        <GetInvolved />
+      <Header home={home} />
+      <main id="main" tabIndex={-1} onClick={followBlogLink}>
+        {home ? <Home /> : <BlogPost slug={slug} animate={animate} />}
       </main>
-      <Contact />
+      <Contact home={home} />
     </>
   )
 }

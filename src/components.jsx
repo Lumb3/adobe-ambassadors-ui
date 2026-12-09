@@ -12,9 +12,9 @@ export function ActionLink({ href, children, external = false, onClick }) {
   )
 }
 
-export function Brand({ footer = false, onClick }) {
+export function Brand({ footer = false, href = '#home', onClick }) {
   return (
-    <a className={`brand${footer ? ' brand--footer' : ''}`} href="#home" aria-label="Adobe Student Ambassadors home" onClick={onClick}>
+    <a className={`brand${footer ? ' brand--footer' : ''}`} href={href} aria-label="Adobe Student Ambassadors home" onClick={onClick}>
       <img className="brand-mark" src="/images/ambassadors-icon.png?v=5" alt="" width="128" height="128" loading={footer ? 'lazy' : undefined} />
       <span className="brand-text">Adobe Student<br />Ambassadors<span className="brand-school">University of Utah</span></span>
     </a>

@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Adobe Student Ambassadors | University of Utah</title>
-    <meta name="description" content="Find creative workshops, student projects, and Adobe resources from the Adobe Student Ambassadors at the University of Utah." />
+    <meta name="description" content="Find creative workshops, student stories, and Adobe resources from the Adobe Student Ambassadors at the University of Utah." />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
     <meta name="theme-color" content="#f9f5e9" />
     <meta property="og:title" content="Adobe Student Ambassadors | University of Utah" />
-    <meta property="og:description" content="Find creative workshops, student projects, and Adobe resources at the University of Utah." />
+    <meta property="og:description" content="Find creative workshops, student stories, and Adobe resources at the University of Utah." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/assets/images/creative-commons-workshop.webp" />
     <link rel="icon" href="/favicon.ico?v=5" type="image/x-icon" sizes="16x16 32x32 48x48 128x128" />
@@ -68,7 +68,7 @@
       @media (prefers-reduced-motion: reduce) { .intro-loading .intro-splash { display: none; } }
     </style>
     <script>
-      if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!new URLSearchParams(location.search).has('post') && (!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const root = document.documentElement
         root.classList.add('intro-loading')
         setTimeout(() => {
