@@ -6,7 +6,7 @@ import HeroFilm from './HeroFilm.jsx'
 import HeroU from './HeroU.jsx'
 import { letter } from './HeroUArtwork.jsx'
 import { ActionLink, Brand } from './components.jsx'
-import { board, contactEmail, links, resources } from './siteData.js'
+import { contactEmail, getBoardMembers, links, resources } from './siteData.js'
 
 const navigation = [
   ['Events', '#events'], ['Blogs', '#blogs'], ['Resources', '#resources'], ['About', '#about'], ['Contact', '#contact'],
@@ -159,10 +159,10 @@ function BoardMember({ member }) {
 
   return (
     <li className="board-member">
-      <div className={`board-portrait${photo ? ' has-photo' : ''}`} aria-hidden="true">
+      <div className="board-portrait" aria-hidden="true">
         <div className="board-portrait-media">
           {photo ? (
-            <img src={photo} alt="" loading="lazy" decoding="async" width="640" height="800" onError={() => setFailedPhoto(photo)} />
+            <img src={photo} alt="" loading="lazy" decoding="async" onError={() => setFailedPhoto(photo)} />
           ) : <span className="board-initials">{initials}</span>}
         </div>
         <span className="board-guides" />
@@ -177,6 +177,26 @@ function BoardMember({ member }) {
 }
 
 function About() {
+  const [members, setMembers] = useState(null)
+  const [loadError, setLoadError] = useState(false)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    getBoardMembers(controller.signal)
+      .then((rows) => {
+        if (!controller.signal.aborted) setMembers(rows)
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setLoadError(true)
+      })
+    return () => controller.abort()
+  }, [])
+
+  let boardStatus = ''
+  if (loadError) boardStatus = 'The executive board could not be loaded.'
+  else if (!members) boardStatus = 'Loading board members…'
+  else if (!members.length) boardStatus = 'No board members are listed yet.'
+
   return (
     <section id="about" className="section about" aria-labelledby="about-title">
       <div className="wrap">
@@ -202,9 +222,12 @@ function About() {
         </div>
         <div className="board">
           <h3 id="board-title" className="board-heading">Executive board</h3>
-          <ul className="board-list" role="list" aria-labelledby="board-title">
-            {board.map((member) => <BoardMember key={member.id} member={member} />)}
-          </ul>
+          <div role="status">{boardStatus}</div>
+          {members?.length > 0 && (
+            <ul className="board-list" role="list" aria-labelledby="board-title">
+              {members.map((member) => <BoardMember key={member.id} member={member} />)}
+            </ul>
+          )}
         </div>
       </div>
     </section>

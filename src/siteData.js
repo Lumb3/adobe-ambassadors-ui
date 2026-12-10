@@ -1,3 +1,5 @@
+import { getConfiguredSupabase } from './library/supabase'
+
 export const links = {
   application: 'https://airtable.com/app2hrafmAxA4UqS1/pagf5MvQNrQPrPdCs/form',
   promotion: 'https://docs.google.com/forms/d/e/1FAIpQLSelzFKUNNeiM1E8O-noQHDR_KPyCGBOoNzMC1SpJ-JXUKthfw/viewform',
@@ -78,9 +80,24 @@ export const resources = [
   },
 ]
 
-export const board = [
+const sampleBoard = [
   { id: 'president', name: 'Maya Chen', major: 'Graphic Design', role: 'President', photo: null },
   { id: 'events', name: 'Jordan Reyes', major: 'Film & Media Arts', role: 'Events Lead', photo: null },
   { id: 'community', name: 'Samira Patel', major: 'Communication', role: 'Community Lead', photo: null },
   { id: 'resources', name: 'Eli Thompson', major: 'Computer Science', role: 'Resources Lead', photo: null },
 ]
+
+export async function getBoardMembers(signal) {
+  const supabase = getConfiguredSupabase()
+  if (!supabase) return sampleBoard
+
+  // Keep bigint IDs exact when using them as React keys.
+  const { data, error } = await supabase
+    .from('board_members')
+    .select('id::text, name, role, major, photo:photo_url')
+    .order('id')
+    .abortSignal(signal)
+
+  if (error) throw error
+  return data
+}

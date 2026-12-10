@@ -18,8 +18,7 @@ test('an anon client can select all columns from events table', async () => {
     location: expect.any(String),
     is_online: expect.any(Boolean),
   })
-});
-
+})
 /**Test for board_members table */
 test('an anon client can select all columns from board_members table' , async () => {
   const {data, error} = await getSupabase()

@@ -1,5 +1,4 @@
-import { vi } from 'vitest'
-// @ts-expect-error `ws` has no declaration file in this project.
 import WebSocket from 'ws'
+import { vi } from 'vitest'
 
 vi.stubGlobal('WebSocket', WebSocket)
