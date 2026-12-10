@@ -1,15 +1,13 @@
-import { getSupabase } from '../../src/lib/supabase'
 import { expect, test } from 'vitest'
+import { getSupabase } from '../../src/library/supabase'
+import { publicTables } from './tables'
 
-test('a signed-out client gets a permission error on delete', async () => {
+test.each(publicTables)('anonymous clients cannot delete from %s', async (table) => {
   const { data, error } = await getSupabase()
-    .from('events')
+    .from(table)
     .delete()
-    .is('id', null) // No event has a null primary key.
+    .is('id', null)
 
-  expect(error).toMatchObject({
-    code: '42501',
-    message: 'permission denied for table events',
-  })
+  expect(error).toMatchObject({ code: '42501' })
   expect(data).toBeNull()
 })
