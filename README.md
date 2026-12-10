@@ -21,6 +21,24 @@ The executive board loads from Supabase's `public.board_members` table in ascend
 
 Add posts to `src/blogData.js` in newest-first order. Each post needs a unique `slug`, title, category, date in `YYYY-MM-DD` format, summary, and body paragraphs. The first post leads the homepage list, the next three appear beside it on wider screens, and earlier posts continue below. An optional cover image needs descriptive alt text and its native dimensions. Post links open a separate reading page at `/?post=your-post-slug`.
 
+## Supabase tests
+
+Run `npm test` with the existing `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` settings. The API tests expect at least one row visible to anonymous visitors and no anonymous write grants in each of `blogs`, `events`, and `board_members`. The Storage tests expect anonymous listings to be empty and at least one board member to link to a portrait in the public `board-photos` bucket.
+
+Run just the table read checks with `npm test -- "tests/RLS tests/select.test.ts"`.
+
+To check actual RLS activation, column defaults, and database constraints, run the SQL suite with a PostgreSQL connection that can switch to `anon`. It tests constraints on temporary copies of the three tables and rolls back the transaction.
+
+```sh
+psql -X "$SUPABASE_TEST_DATABASE_URL" -f "tests/RLS tests/schema.sql"
+```
+
+To run the Storage write checks, export `SUPABASE_TEST_URL`, `SUPABASE_TEST_PUBLISHABLE_KEY`, and `SUPABASE_TEST_SECRET_KEY` for a separate Supabase test project with the same policies and a public `board-photos` bucket that accepts PNG files. The suite seeds uniquely named objects and cleans them up with the server-only secret key. It skips when the test project settings are absent.
+
+```sh
+npm test -- "tests/Bucket & Object tests/storage-write.test.ts"
+```
+
 ## Hero photography
 
 The Photoshop artwork combines two public-domain Utah landscapes. The Lightroom artwork uses a public-domain fall photograph.

@@ -1,15 +1,16 @@
-import { getSupabase } from '../../src/library/supabase'
 import { expect, test } from 'vitest'
+import { getSupabase } from '../../src/library/supabase'
 
-test('a signed-out client gets a permission error on update', async () => {
+test.each([
+  { table: 'blogs', changes: { title: 'Permission probe' } },
+  { table: 'events', changes: { title: 'Permission probe' } },
+  { table: 'board_members', changes: { role: 'Permission probe' } },
+])('anonymous clients cannot update $table', async ({ table, changes }) => {
   const { data, error } = await getSupabase()
-    .from('events')
-    .update({ location_url: 'https://example.com/rls-test' })
-    .is('id', null) // No event has a null primary key.
+    .from(table)
+    .update(changes)
+    .is('id', null) // A primary key cannot be null.
 
-  expect(error).toMatchObject({
-    code: '42501',
-    message: 'permission denied for table events',
-  })
+  expect(error).toMatchObject({ code: '42501' })
   expect(data).toBeNull()
-});
+})

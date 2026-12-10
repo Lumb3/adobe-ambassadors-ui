@@ -664,7 +664,7 @@ h4 { font-size: var(--type-body); font-weight: 800; line-height: 1.25; }
 .resource-list a { display: flex; flex-direction: column; justify-content: center; height: 100%; border-block-start: 1px solid var(--rule); text-decoration: none; }
 .resource-list a:focus-visible { outline-offset: 3px; z-index: 1; position: relative; }
 .resource-list a:is(:hover, :focus-visible) h3 { color: var(--blue); text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .16em; }
-.resource-photo { flex: 1 0 auto; width: 100%; height: auto; max-height: 27rem; aspect-ratio: 4 / 3; object-fit: cover; }
+.resource-photo { flex: none; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
 .resource-copy { padding-block: clamp(1rem, 2.6vw, 2rem); }
 .resource-list p { max-width: 34ch; margin-top: .5rem; color: var(--muted); }
 
