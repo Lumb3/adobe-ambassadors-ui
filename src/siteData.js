@@ -80,13 +80,6 @@ export const resources = [
   },
 ]
 
-const sampleBoard = [
-  { id: 'president', name: 'Maya Chen', major: 'Graphic Design', role: 'President', photo: null },
-  { id: 'events', name: 'Jordan Reyes', major: 'Film & Media Arts', role: 'Events Lead', photo: null },
-  { id: 'community', name: 'Samira Patel', major: 'Communication', role: 'Community Lead', photo: null },
-  { id: 'resources', name: 'Eli Thompson', major: 'Computer Science', role: 'Resources Lead', photo: null },
-]
-
 export async function getBoardMembers(signal) {
   const supabase = getConfiguredSupabase()
   if (!supabase) return sampleBoard

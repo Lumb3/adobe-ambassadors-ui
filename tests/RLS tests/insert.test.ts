@@ -8,11 +8,11 @@ test.each(publicTables)('anonymous clients cannot insert into %s', async (table)
 
   expect(error).toMatchObject({ code: '42501' })
   expect(data).toBeNull()
-})
+});
 
 test.each(publicTables)('anonymous clients cannot upsert into %s', async (table) => {
   const { data, error } = await getSupabase().from(table).upsert([])
 
   expect(error).toMatchObject({ code: '42501' })
   expect(data).toBeNull()
-})
+});
