@@ -462,17 +462,13 @@ h4 { font-size: var(--type-body); font-weight: 800; line-height: 1.25; }
 .event-time { color: var(--slate); font-weight: 750; }
 .event-time abbr { text-decoration: none; }
 .calendar-event .event-time { margin-top: .55rem; }
-.event-time-range { display: grid; gap: .6rem; margin: 0 0 .85rem; }
-.event-time-range > div { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .45rem; }
-.event-time-range dt { color: var(--muted); }
-.event-time-range dd { margin: 0; }
-.event-time-range time > span { display: block; }
+.event-time-range > * { display: inline-block; max-width: 100%; }
 .event-ticket-actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  justify-items: start;
-  gap: .65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
   border-block-start: 1px dashed var(--ochre-light);
   border-radius: inherit;
   background: var(--slate);
@@ -489,6 +485,10 @@ h4 { font-size: var(--type-body); font-weight: 800; line-height: 1.25; }
   .event-list .event-ticket { grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr); }
   .event-list .event-ticket-actions {
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: start;
     border-block-start: 0;
     border-inline-start: 1px dashed var(--ochre-light);
   }
@@ -514,7 +514,7 @@ h4 { font-size: var(--type-body); font-weight: 800; line-height: 1.25; }
   align-items: start;
 }
 
-.calendar { background: var(--paper-light); border: 1px solid var(--rule); }
+.calendar { overflow: clip; background: var(--paper-light); border: 1px solid var(--rule); }
 .calendar-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .65rem clamp(.6rem, 2vw, 1.25rem); }
 
 .calendar-controls { display: flex; flex: none; gap: .35rem; }
@@ -582,11 +582,22 @@ h4 { font-size: var(--type-body); font-weight: 800; line-height: 1.25; }
   min-height: 3rem;
   max-width: 100%;
   border-radius: .3rem;
+  border: 1px solid var(--slate);
+  background: transparent;
+  color: var(--slate);
+}
+
+.section-tail .button:is(:hover, :focus-visible) {
+  background: var(--slate);
+  color: var(--paper-light);
+  transform: none;
+}
+
+.section-tail .button:active {
   background: var(--ink);
   color: var(--paper-light);
+  transform: none;
 }
-.section-tail .button:is(:hover, :focus-visible) { background: var(--red-dark); transform: none; }
-.section-tail .button:active { background: var(--ink); transform: none; }
 
 .blog-index {
   --blog-gap: clamp(1.5rem, 4vw, 4rem);

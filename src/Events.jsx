@@ -6,6 +6,9 @@ const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
 const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 const shortMonthFormat = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' })
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'UTC' })
+const endpointDate = { month: 'short', day: 'numeric', timeZone: eventTimeZone }
+const monthDayFormat = new Intl.DateTimeFormat('en-US', endpointDate)
+const monthDayYearFormat = new Intl.DateTimeFormat('en-US', { ...endpointDate, year: 'numeric' })
 const timeFormat = new Intl.DateTimeFormat('en-US', { timeStyle: 'short', timeZone: eventTimeZone })
 
 function EventTime({ item }) {
@@ -17,23 +20,17 @@ function EventTime({ item }) {
     )
   }
 
+  const sameYear = item.date.slice(0, 4) === item.endDate.slice(0, 4)
+  const endDateFormat = sameYear ? monthDayFormat : monthDayYearFormat
   return (
-    <dl className="event-time event-time-range">
-      {[
-        { label: 'Starts', date: item.date, timestamp: item.startsAt },
-        { label: 'Ends', date: item.endDate, timestamp: item.endsAt },
-      ].map(({ label, date, timestamp }) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>
-            <time dateTime={timestamp.toISOString()}>
-              <span>{dateFormat.format(new Date(date))}</span>
-              {timeFormat.format(timestamp)} <abbr title="Mountain Time">MT</abbr>
-            </time>
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <p className="event-time event-time-range">
+      <time dateTime={item.startsAt.toISOString()}>
+        {monthDayYearFormat.format(item.startsAt)} at {timeFormat.format(item.startsAt)}
+      </time>{' '}
+      <span>to <time dateTime={item.endsAt.toISOString()}>
+        {endDateFormat.format(item.endsAt)} at {timeFormat.format(item.endsAt)}
+      </time></span>
+    </p>
   )
 }
 
@@ -102,6 +99,8 @@ function EventCalendar({ items, initialDate }) {
   const lastMonth = items.at(-1).date.slice(0, 7)
   const [selectedMonth, setMonth] = useState(initialDate.slice(0, 7))
   const [selectedDate, setSelectedDate] = useState(initialDate)
+  const calendar = useRef(null)
+  const monthTransition = useRef(null)
   const boundedMonth = selectedMonth < firstMonth ? firstMonth : selectedMonth
   const month = boundedMonth > lastMonth ? lastMonth : boundedMonth
   const start = new Date(`${month}-01T00:00:00Z`)
@@ -123,13 +122,36 @@ function EventCalendar({ items, initialDate }) {
 
   function moveMonth(step) {
     const next = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + step, 1))
+    monthTransition.current = { step, height: calendar.current.getBoundingClientRect().height }
     setMonth(next.toISOString().slice(0, 7))
     setSelectedDate(null)
   }
 
+  useLayoutEffect(() => {
+    const transition = monthTransition.current
+    monthTransition.current = null
+    if (!transition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const element = calendar.current
+    const timing = { duration: 340, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+    const slide = element.querySelector('tbody').animate([
+      { transform: `translateX(${transition.step * 1.75}rem)`, opacity: .25 },
+      { transform: 'translateX(0)', opacity: 1 },
+    ], timing)
+    const height = element.getBoundingClientRect().height
+    const resize = height !== transition.height && element.animate([
+      { height: `${transition.height}px` },
+      { height: `${height}px` },
+    ], timing)
+    return () => {
+      slide.cancel()
+      if (resize) resize.cancel()
+    }
+  }, [month])
+
   return (
     <div className="calendar-layout">
-      <div className="calendar">
+      <div className="calendar" ref={calendar}>
         <div className="calendar-heading">
           <h3 aria-live="polite">{monthLabel}</h3>
           <div className="calendar-controls">
