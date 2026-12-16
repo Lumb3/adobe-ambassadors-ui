@@ -19,24 +19,27 @@ function PostCover({ cover, sizes, loading }) {
   )
 }
 
-function PostEntry({ post, featured = false }) {
+function PostEntry({ post, featured = false, showSummary = true }) {
   return (
     <article className={featured ? 'blog-entry blog-feature' : 'blog-entry'}>
-      {featured && post.cover && <PostCover cover={post.cover} sizes="(max-width: 700px) 90vw, 45vw" loading="lazy" />}
-      <div>
-        <h3><a className="blog-link" id={`blog-${post.slug}`} href={`/?post=${encodeURIComponent(post.slug)}`}>{post.title}</a></h3>
-        <p>{post.summary}</p>
+      {featured && post.cover && <PostCover cover={post.cover} sizes="(max-width: 700px) 90vw, (max-width: 1440px) 51vw, 46rem" loading="lazy" />}
+      <div className="blog-entry-copy">
         <PostMeta post={post} />
+        <h3><a className="blog-link" id={`blog-${post.slug}`} href={`/?post=${encodeURIComponent(post.slug)}`}>{post.title}</a></h3>
+        {showSummary && <p className="blog-summary">{post.summary}</p>}
       </div>
     </article>
   )
 }
 
-function PostList({ entries, className, label }) {
+function PostList({ entries, label, earlier = false }) {
   return (
-    <ul className={className} role="list" aria-label={label}>
-      {entries.map((post) => <li key={post.slug}><PostEntry post={post} /></li>)}
-    </ul>
+    <div className={earlier ? 'blog-group blog-earlier' : 'blog-group'}>
+      <p className="blog-group-title">{label}</p>
+      <ul className="blog-list" role="list" aria-label={label}>
+        {entries.map((post) => <li key={post.slug}><PostEntry post={post} showSummary={!earlier} /></li>)}
+      </ul>
+    </div>
   )
 }
 
@@ -57,8 +60,8 @@ export default function Blogs() {
         {latest ? (
           <div className="blog-index">
             <PostEntry post={latest} featured />
-            {recentPosts.length > 0 && <PostList entries={recentPosts} className="blog-list" label="Recent posts" />}
-            {earlierPosts.length > 0 && <PostList entries={earlierPosts} className="blog-list blog-earlier" label="Earlier posts" />}
+            {recentPosts.length > 0 && <PostList entries={recentPosts} label="Recent posts" />}
+            {earlierPosts.length > 0 && <PostList entries={earlierPosts} label="Earlier posts" earlier />}
           </div>
         ) : <p>Check back for our first post.</p>}
       </div>

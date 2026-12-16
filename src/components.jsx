@@ -1,6 +1,6 @@
-export function ActionLink({ href, children, onClick }) {
+export function ActionLink({ href, children, onClick, target, rel }) {
   return (
-    <a className="button btn" href={href} onClick={onClick}>
+    <a className="button btn" href={href} onClick={onClick} target={target} rel={rel}>
       {children}
     </a>
   )
